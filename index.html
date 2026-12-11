@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presupuestos para electricistas</title>
+<meta name="claude:search" content="Aplicación para que electricistas en España hagan presupuestos desde el móvil: banco de precios de partidas típicas, IVA reducido o general, total automático y envío por WhatsApp. Estilo de hoja de obra, con colores de cable eléctrico. También: generador de presupuestos para oficios y reformas eléctricas.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--ink:#14212d;--mute:#5b6b7a;--line:#d5dce3;--blue:#1c5bd0;--blue-ink:#fff;--yel:#f4b400;--grn:#1b8a57;--red:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--panel:#18222d;--ink:#e8eef4;--mute:#97a6b4;--line:#2b3947;--blue:#5b92ff;--blue-ink:#07142b;--yel:#f4b400;--grn:#43c28a;--red:#ff7a6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1720;--panel:#18222d;--ink:#e8eef4;--mute:#97a6b4;--line:#2b3947;--blue:#5b92ff;--blue-ink:#07142b;--grn:#43c28a;--red:#ff7a6b;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+.cable{height:6px;background:linear-gradient(90deg,#7a4a21 0 20%,#111 20% 40%,#8b97a3 40% 60%,#1c5bd0 60% 80%,var(--yel) 80%)}
+header{max-width:1080px;margin:0 auto;padding:18px 16px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h1{font:700 30px/1 "Barlow Condensed",Barlow,sans-serif;margin:0;letter-spacing:.2px}
+header p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.num{font:600 15px "Barlow Condensed",Barlow,sans-serif;color:var(--mute)}
+main{max-width:1080px;margin:0 auto;padding:10px 16px 40px;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:860px){main{grid-template-columns:5fr 6fr;align-items:start}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
+h2{font:700 20px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 3px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-height:42px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,.btn{font:600 15px Barlow,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;padding:10px 14px;min-height:42px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.pri{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.wa{background:var(--grn);border-color:var(--grn);color:#fff}
+.bank{max-height:420px;overflow-y:auto;margin-top:8px;border-top:1px solid var(--line)}
+.cat{font:700 14px "Barlow Condensed",Barlow,sans-serif;color:var(--mute);padding:10px 0 4px;position:sticky;top:0;background:var(--panel)}
+.it{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 2px;background:transparent;min-height:44px}
+.it span.p{font-weight:600;white-space:nowrap;color:var(--blue)}
+.it small{color:var(--mute)}
+.ln{border-bottom:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr 64px 84px auto;gap:8px;align-items:end}
+.ln .d{grid-column:1/-1}
+.ln .sub{font-weight:700;text-align:right;padding-bottom:10px;white-space:nowrap}
+.x{min-height:42px;width:42px;padding:0;color:var(--red)}
+.empty{color:var(--mute);padding:14px 0}
+.tot{margin-top:12px;display:grid;gap:4px}
+.tot div{display:flex;justify-content:space-between}
+.tot .big{font:700 28px "Barlow Condensed",Barlow,sans-serif;border-top:2px solid var(--ink);padding-top:6px;margin-top:4px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts>*{flex:1 1 150px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.msg{min-height:20px;font-size:14px;color:var(--grn);margin-top:6px}
+.bi{display:grid;grid-template-columns:1fr 92px 42px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.bi .add{justify-content:flex-start;border:0;background:transparent;padding:6px 2px}.bi input{padding:7px 8px;min-height:40px}
+.only-print{display:none}
+@media print{body{background:#fff;color:#000}.no-print{display:none!important}.only-print{display:block}main{display:block}.panel{border:0;padding:0}input{border:0;background:transparent;padding:0;min-height:0}.ln{grid-template-columns:1fr 60px 80px 90px}.x{display:none}}
+</style>
+</head>
+<body>
+<div class="cable" aria-hidden="true"></div>
+<header>
+  <div><h1>Presupuesto de instalación eléctrica</h1><p>Hazlo en casa del cliente y envíalo antes de irte.</p></div>
+  <div class="num" id="num"></div>
+</header>
+<main>
+  <div class="no-print">
+    <section class="panel" style="margin-bottom:16px">
+      <h2>Tus datos</h2>
+      <label for="pro">Nombre o empresa</label><input id="pro" autocomplete="off" placeholder="Instalaciones Pérez">
+      <div class="row"><div><label for="proTel">Tu teléfono</label><input id="proTel" inputmode="tel"></div><div><label for="proNif">NIF (opcional)</label><input id="proNif"></div></div>
+      <p class="note">Salen en el presupuesto que envías y se guardan en tu móvil.</p>
+    </section>
+    <section class="panel">
+      <h2>Cliente</h2>
+      <label for="cli">Nombre</label><input id="cli" autocomplete="off" placeholder="Ana García">
+      <div class="row"><div><label for="tel">Teléfono (WhatsApp)</label><input id="tel" inputmode="tel" placeholder="600 123 456"></div>
+      <div><label for="dir">Dirección de la obra</label><input id="dir" placeholder="C/ Mayor 12, Murcia"></div></div>
+    </section>
+    <section class="panel" style="margin-top:16px">
+      <h2>Banco de precios</h2>
+      <input id="q" type="search" placeholder="Buscar: enchufe, cuadro, foco…" aria-label="Buscar partida">
+      <div class="bank" id="bank"></div>
+      <h2 style="margin-top:16px">Partida propia</h2>
+      <div class="row"><div><label for="nd">Descripción</label><input id="nd"></div><div><label for="np">Precio (€, sin IVA)</label><input id="np" type="number" inputmode="decimal" min="0" step="0.01"></div></div>
+      <div class="acts"><button id="addown">Añadir a este presupuesto</button><button id="saveown">Guardar en mi banco</button></div>
+      <p class="note">Los precios son de ejemplo. Cambia el precio de cualquier partida del banco y se guarda en tu móvil.</p>
+    </section>
+  </div>
+  <section class="panel">
+    <h2>Partidas del presupuesto</h2>
+    <div class="only-print" id="pc"></div>
+    <div id="lines"></div>
+    <div class="row no-print" style="margin-top:10px">
+      <div><label for="iva">IVA</label><select id="iva"><option value="10">10 % (reforma en vivienda)</option><option value="21">21 % (general)</option></select></div>
+      <div><label for="dto">Descuento (%)</label><input id="dto" type="number" inputmode="decimal" min="0" max="100" value="0"></div>
+    </div>
+    <div class="tot" id="tot"></div>
+    <p class="note">Presupuesto válido 30 días. Comprueba con tu gestor si tu obra cumple las condiciones del IVA reducido.</p>
+    <div class="acts no-print">
+      <a class="btn wa" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button id="copy" class="pri">Copiar presupuesto</button>
+      <button id="new">Nuevo presupuesto</button>
+    </div>
+    <div class="msg no-print" id="msg" role="status"></div>
+  </section>
+</main>
+<script>
+var BANK=[
+["Mano de obra",[["Hora de oficial electricista","h",38],["Desplazamiento","ud",20],["Revisión e informe de la instalación","ud",60]]],
+["Cuadro y protecciones",[["Cuadro eléctrico de vivienda, completo","ud",650],["Interruptor diferencial 40 A / 30 mA","ud",85],["Magnetotérmico (PIA) con montaje","ud",24],["Toma de tierra: revisión y medición","ud",90]]],
+["Puntos y líneas",[["Punto de luz sencillo","ud",45],["Base de enchufe","ud",38],["Base de enchufe de cocina 16 A","ud",48],["Punto de TV o datos","ud",52],["Línea independiente para horno o placa","ud",220]]],
+["Iluminación",[["Foco LED empotrable, instalado","ud",14],["Panel LED, instalado","ud",42],["Regulador de intensidad","ud",40]]],
+["Papeles y otros",[["Certificado de instalación eléctrica (CIE)","ud",120],["Retirada de cableado antiguo","ud",150]]]];
+var $=function(s){return document.querySelector(s)};
+var eur=function(n){return new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(n)};
+var S={cli:"",tel:"",dir:"",pro:"",proTel:"",proNif:"",bp:{},custom:[],iva:10,dto:0,lines:[],n:1};
+try{var r=localStorage.getItem("pe-electricista");if(r){S=Object.assign(S,JSON.parse(r))}}catch(e){}
+function save(){try{localStorage.setItem("pe-electricista",JSON.stringify(S))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function code(){var d=new Date();return "P-"+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+String(S.n).padStart(2,"0")}
+function calc(){var b=0;S.lines.forEach(function(l){b+=l.q*l.p});var d=b*(S.dto/100),base=b-d,iva=base*(S.iva/100);return{b:b,d:d,base:base,iva:iva,t:base+iva}}
+function getp(k,d){if(k[0]==="c"){return S.custom[+k.slice(1)].p}return S.bp[k]!==undefined?S.bp[k]:d}
+function item(k){if(k[0]==="c"){var c=S.custom[+k.slice(1)];return[c.d,c.u,c.p]}var a=k.slice(1).split("-"),x=BANK[a[0]][1][a[1]];return[x[0],x[1],getp(k,x[2])]}
+function row(k,d,u,p,del){return '<div class="bi"><button class="add" data-add="'+k+'">'+esc(d)+' <small>/ '+u+'</small></button><input type="number" inputmode="decimal" min="0" step="0.01" data-bp="'+k+'" value="'+getp(k,p)+'" aria-label="Precio de '+esc(d)+'">'+(del?'<button class="x" data-delc="'+k+'" aria-label="Borrar de mi banco">✕</button>':'<span></span>')+'</div>'}
+function bank(){var f=$("#q").value.trim().toLowerCase(),h="",c="",m=function(d){return !f||d.toLowerCase().indexOf(f)>-1};
+S.custom.forEach(function(x,i){if(m(x.d))c+=row("c"+i,x.d,x.u,x.p,1)});if(c)h+='<div class="cat">Mis partidas</div>'+c;
+BANK.forEach(function(g,gi){var it="";g[1].forEach(function(x,xi){if(m(x[0]))it+=row("b"+gi+"-"+xi,x[0],x[1],x[2],0)});if(it)h+='<div class="cat">'+g[0]+"</div>"+it});
+$("#bank").innerHTML=h||'<p class="empty">No hay partidas con ese nombre. Añade una propia más abajo.</p>'}
+function bankOld(){var f=$("#q").value.trim().toLowerCase(),h="";
+BANK.forEach(function(c,ci){var it="";c[1].forEach(function(x,xi){if(!f||x[0].toLowerCase().indexOf(f)>-1)it+='<button class="it" data-add="'+ci+"-"+xi+'"><span>'+esc(x[0])+' <small>/ '+x[1]+'</small></span><span class="p">'+eur(x[2])+"</span></button>"});if(it)h+='<div class="cat">'+c[0]+"</div>"+it});
+$("#bank").innerHTML=h||'<p class="empty">No hay partidas con ese nombre. Añade una propia más abajo.</p>'}
+function lines(){var h="";S.lines.forEach(function(l,i){h+='<div class="ln"><div class="d"><label class="no-print" for="d'+i+'">Descripción</label><input id="d'+i+'" data-i="'+i+'" data-f="d" value="'+esc(l.d)+'"></div><div><label for="q'+i+'">Cant.</label><input id="q'+i+'" type="number" inputmode="decimal" min="0" step="0.5" data-i="'+i+'" data-f="q" value="'+l.q+'"></div><div><label for="p'+i+'">Precio €</label><input id="p'+i+'" type="number" inputmode="decimal" min="0" step="0.01" data-i="'+i+'" data-f="p" value="'+l.p+'"></div><div class="sub" id="s'+i+'">'+eur(l.q*l.p)+'</div><button class="x no-print" data-del="'+i+'" aria-label="Quitar partida">✕</button></div>'});
+$("#lines").innerHTML=h||'<p class="empty">Aún no hay partidas. Toca una del banco de precios para añadirla.</p>';totals()}
+function totals(){var c=calc();S.lines.forEach(function(l,i){var e=$("#s"+i);if(e)e.textContent=eur(l.q*l.p)});
+$("#tot").innerHTML='<div><span>Base</span><span>'+eur(c.b)+"</span></div>"+(S.dto>0?"<div><span>Descuento "+S.dto+" %</span><span>−"+eur(c.d)+"</span></div>":"")+"<div><span>IVA "+S.iva+" %</span><span>"+eur(c.iva)+'</span></div><div class="big"><span>Total</span><span>'+eur(c.t)+"</span></div>";
+$("#num").textContent=code();$("#pc").innerHTML="<p><strong>"+esc(S.pro||"Profesional")+"</strong> "+esc(S.proNif)+"<br>"+esc(S.proTel)+"</p><p>Cliente: <strong>"+esc(S.cli||"—")+"</strong><br>"+esc(S.dir)+"<br>"+esc(S.tel)+"</p>";
+var t=text();var ph=S.tel.replace(/\D/g,"");if(ph.length===9)ph="34"+ph;$("#wa").href="https://wa.me/"+ph+"?text="+encodeURIComponent(t);save()}
+function text(){var c=calc(),o=(S.pro?S.pro+(S.proNif?" ("+S.proNif+")":"")+"\n":"")+(S.proTel?"Tel. "+S.proTel+"\n":"")+(S.pro||S.proTel?"\n":"")+"Presupuesto "+code()+"\n"+(S.cli?"Cliente: "+S.cli+"\n":"")+(S.dir?"Obra: "+S.dir+"\n":"")+"\n";
+S.lines.forEach(function(l){o+="• "+l.d+" ("+l.q+" × "+eur(l.p)+") = "+eur(l.q*l.p)+"\n"});
+o+="\nBase: "+eur(c.b)+(S.dto>0?"\nDescuento "+S.dto+" %: −"+eur(c.d):"")+"\nIVA "+S.iva+" %: "+eur(c.iva)+"\nTOTAL: "+eur(c.t)+"\n\nVálido 30 días. Para aceptarlo, respóndeme a este mensaje.";return o}
+function say(m){$("#msg").textContent=m;setTimeout(function(){$("#msg").textContent=""},2500)}
+document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
+if(t.dataset.add){var x=item(t.dataset.add);S.lines.push({d:x[0],q:1,p:x[2]});lines();say("Partida añadida")}
+else if(t.dataset.delc){S.custom.splice(+t.dataset.delc.slice(1),1);save();bank();say("Borrada de tu banco")}
+else if(t.dataset.del){S.lines.splice(+t.dataset.del,1);lines()}
+else if(t.id==="addown"||t.id==="saveown"){var d=$("#nd").value.trim(),pr=parseFloat($("#np").value);if(!d||isNaN(pr)){say("Escribe una descripción y un precio.");return}if(t.id==="saveown"){S.custom.push({d:d,u:"ud",p:pr});bank();say("Guardada en tu banco")}else{S.lines.push({d:d,q:1,p:pr});lines();say("Partida añadida")}$("#nd").value="";$("#np").value="";save()}
+else if(t.id==="copy"){var tx=text();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(tx).then(function(){say("Presupuesto copiado")},function(){say("No se pudo copiar. Usa el botón de WhatsApp.")})}else{say("No se pudo copiar. Usa el botón de WhatsApp.")}}
+else if(t.id==="new"){S.lines=[];S.cli="";S.tel="";S.dir="";S.dto=0;S.n++;init()}});
+document.addEventListener("input",function(e){var t=e.target,i=t.dataset.i;
+if(i!==undefined){var f=t.dataset.f;S.lines[i][f]=f==="d"?t.value:(parseFloat(t.value)||0);totals()}
+else if(t.dataset.bp){var k=t.dataset.bp,v=parseFloat(t.value)||0;if(k[0]==="c"){S.custom[+k.slice(1)].p=v}else{S.bp[k]=v}save()}
+else if(t.id==="q"){bank()}
+else if(t.id==="cli"||t.id==="tel"||t.id==="dir"||t.id==="pro"||t.id==="proTel"||t.id==="proNif"){S[t.id]=t.value;totals()}
+else if(t.id==="dto"){S.dto=Math.min(100,Math.max(0,parseFloat(t.value)||0));totals()}
+else if(t.id==="iva"){S.iva=+t.value;totals()}});
+function init(){$("#pro").value=S.pro;$("#proTel").value=S.proTel;$("#proNif").value=S.proNif;$("#cli").value=S.cli;$("#tel").value=S.tel;$("#dir").value=S.dir;$("#iva").value=String(S.iva);$("#dto").value=S.dto;bank();lines()}
+init();
+</script>
+</body>
+</html>
