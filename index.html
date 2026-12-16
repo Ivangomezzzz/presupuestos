@@ -4576,4 +4576,86 @@ window.__epClientSig={get:window.__epClientSigGet,state:function(){return{valid:
  set:function(next){Object.assign(data,next||{});nameInput.value=data.name||'';dateInput.value=data.date||today();editing=!data.signature;editBackup=null;drawSaved();persist();syncAdvanced()}};
 })();
 </script>
+<script id="epRemoteSignModule">
+(function(){'use strict';
+var API='https://electricista-pro-backend.vercel.app/api/sign',KEY='ep_remote_sign_v1';
+function el(id){return document.getElementById(id)} function esc(s){return String(s||'').replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
+function quoteText(){var r=el('fsResult');return r?String(r.textContent||'').trim():''}
+function fingerprint(){var txt=quoteText(),src=txt+'|'+((el('client')||{}).value||'')+'|'+((el('title')||{}).value||''),h=2166136261;for(var i=0;i<src.length;i++){h^=src.charCodeAt(i);h=Math.imul(h,16777619)}return txt.length>=40?'q'+(h>>>0).toString(36)+'-'+src.length:''}
+var params=new URLSearchParams(location.search),signId=params.get('firmar'),clientToken=(location.hash.match(/t=([^&]+)/)||[])[1]||'';
+if(signId&&clientToken){showClient(signId,decodeURIComponent(clientToken));return}
+function showClient(id,token){
+ document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Firmar presupuesto</title></head><body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#07182e;color:#fff"><main style="max-width:760px;margin:auto;padding:22px 16px 40px"><h1 style="font-size:30px;margin:8px 0">✍️ Firmar presupuesto</h1><p id="msg" style="color:#bfdbfe;line-height:1.5">Cargando tu presupuesto…</p><section id="quote" style="display:none;background:#fff;color:#10233f;border-radius:22px;padding:20px;white-space:pre-wrap;line-height:1.55"></section><section id="form" style="display:none;margin-top:18px"><label style="font-weight:900">Tu nombre y apellidos</label><input id="name" autocomplete="name" style="width:100%;box-sizing:border-box;min-height:58px;margin:8px 0 16px;border:0;border-radius:16px;padding:14px;font-size:17px"><label style="font-weight:900">Dibuja tu firma con el dedo</label><canvas id="canvas" width="1000" height="360" style="display:block;width:100%;height:210px;background:#fff;border-radius:20px;margin-top:8px;touch-action:none"></canvas><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button id="clear" style="min-height:56px;border-radius:16px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;font-weight:900">Borrar</button><button id="send" style="min-height:56px;border:0;border-radius:16px;background:#16a34a;color:#fff;font-weight:950;font-size:17px">✓ Firmar y enviar</button></div><label style="display:flex;gap:10px;margin-top:16px;line-height:1.45"><input id="accept" type="checkbox" style="width:24px;height:24px;flex:0 0 24px"><span>Acepto este presupuesto y quiero que se realice el trabajo en las condiciones indicadas.</span></label><p style="color:#93c5fd;font-size:13px;line-height:1.45">🔒 Enlace privado y temporal. Firma sencilla de conformidad, no firma electrónica cualificada.</p></section></main></body>';
+ var msg=el('msg'),canvas=el('canvas'),ctx=canvas.getContext('2d'),drawing=false,last=null,ink=false;
+ function blank(){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#10233f';ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round';ink=false} blank();
+ function pos(e){var t=(e.touches&&e.touches[0])||e,r=canvas.getBoundingClientRect();return{x:(t.clientX-r.left)*canvas.width/r.width,y:(t.clientY-r.top)*canvas.height/r.height}}
+ canvas.addEventListener('pointerdown',function(e){e.preventDefault();drawing=true;last=pos(e);ink=true;ctx.beginPath();ctx.arc(last.x,last.y,3.5,0,7);ctx.fillStyle='#10233f';ctx.fill()},{passive:false});
+ canvas.addEventListener('pointermove',function(e){if(!drawing)return;e.preventDefault();var p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p},{passive:false});
+ window.addEventListener('pointerup',function(){drawing=false}); el('clear').onclick=blank;
+ fetch(API+'?id='+encodeURIComponent(id)+'&token='+encodeURIComponent(token)).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Enlace no válido');return d})}).then(function(d){
+  if(d.status==='signed'){msg.textContent='✅ Este presupuesto ya está firmado. Gracias.';return}
+  msg.textContent='Revisa el presupuesto, firma con el dedo y pulsa «Firmar y enviar».';
+  var q=el('quote');q.style.display='block';q.textContent=d.quote+(d.electrician&&d.electrician.name?'\n\nFirmado por\n'+d.electrician.name+(d.electrician.contact?'\n'+d.electrician.contact:''):'');
+  if(d.electrician&&d.electrician.signature){var img=document.createElement('img');img.src=d.electrician.signature;img.style.cssText='display:block;max-width:250px;max-height:84px;object-fit:contain;margin-top:12px';q.appendChild(img)}
+  el('name').value=d.clientName||'';el('form').style.display='block';
+ }).catch(function(e){msg.textContent='⚠️ '+e.message});
+ el('send').onclick=function(){
+  if(!el('name').value.trim()||!ink||!el('accept').checked){msg.textContent='Escribe tu nombre, dibuja tu firma y marca la aceptación.';window.scrollTo(0,0);return}
+  el('send').disabled=true;msg.textContent='Enviando tu firma…';
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'sign',id:id,token:token,name:el('name').value.trim(),signature:canvas.toDataURL('image/jpeg',0.9),accepted:true})})
+  .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'No se pudo enviar');return d})})
+  .then(function(){el('form').style.display='none';msg.textContent='✅ ¡Firmado! Tu firma ya le ha llegado al electricista. Gracias.'})
+  .catch(function(e){el('send').disabled=false;msg.textContent='⚠️ '+e.message});
+ };
+}
+/* Electricista: crear enlace + comprobar firma */
+function status(m){var s=el('epRemoteStatus');if(s){s.textContent=m;s.style.display=m?'block':'none'}}
+function pending(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function savePending(v){try{v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY)}catch(e){}}
+function checkPending(show){
+ var p=pending();if(!p||!p.id||!p.ownerToken)return Promise.resolve(false);
+ return fetch(API+'?role=owner&id='+encodeURIComponent(p.id)+'&token='+encodeURIComponent(p.ownerToken)).then(function(r){return r.json()}).then(function(d){
+  if(d&&d.status==='signed'&&d.signature){
+   var date=(d.signedAt||new Date().toISOString()).slice(0,10);
+   if(window.__epClientSig)window.__epClientSig.set({name:d.clientName||p.clientName||'Cliente',date:date,signature:d.signature,sigW:1000,sigH:360,fingerprint:p.fingerprint||fingerprint()});
+   savePending(null);status('✅ ¡El cliente ya ha firmado desde su móvil! Su firma está guardada y saldrá en el PDF.');
+   var det=el('epClientSig');if(det)det.open=true;return true;
+  }
+  if(show)status('⏳ Todavía no ha firmado. Te avisaré aquí cuando lo haga; también puedes pulsar «Comprobar firma».');
+  return false;
+ }).catch(function(){if(show)status('No pude comprobarlo ahora. Inténtalo otra vez en un momento.');return false});
+}
+function addUI(){
+ var host=el('epClientSig');if(!host||el('epRemoteBox'))return;
+ var box=document.createElement('div');box.id='epRemoteBox';
+ box.style.cssText='margin:16px 18px 18px;background:rgba(59,130,246,.16);border:1px solid rgba(147,197,253,.45);border-radius:20px;padding:16px';
+ box.innerHTML='<strong style="color:#fff;font-size:17px">📱 Que firme desde su móvil</strong><p style="margin:8px 0 12px;line-height:1.45;color:#dbeafe">Envía un enlace privado por WhatsApp. El cliente ve el presupuesto, dibuja su firma y te llega sola aquí y al PDF.</p>'
+ +'<button type="button" id="epRemoteSend" style="width:100%;min-height:60px;border:0;border-radius:16px;background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;font-weight:950;font-size:17px">Enviar enlace para firmar</button>'
+ +'<button type="button" id="epRemoteCheck" style="width:100%;min-height:52px;margin-top:10px;border:1px solid rgba(255,255,255,.3);border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font-weight:900">Comprobar si ya ha firmado</button>'
+ +'<p id="epRemoteStatus" role="status" aria-live="polite" style="display:none;margin:12px 0 0;line-height:1.45;background:rgba(34,197,94,.16);border:1px solid rgba(74,222,128,.4);border-radius:14px;padding:12px;color:#dcfce7"></p>';
+ host.appendChild(box);
+ el('epRemoteCheck').onclick=function(){checkPending(true)};
+ el('epRemoteSend').onclick=function(){
+  var q=quoteText();if(q.length<40||/Cuéntame el trabajo/.test(q)){status('Crea primero el presupuesto y luego envía el enlace para firmar.');return}
+  var btn=el('epRemoteSend');btn.disabled=true;status('Creando enlace privado…');
+  var brand=(window.__epBrandGet?window.__epBrandGet():{})||{};
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'create',quote:q,fingerprint:fingerprint(),clientName:((el('client')||{}).value||'').trim(),electrician:{name:brand.name||'',contact:brand.contact||'',signature:brand.signature||'',logo:brand.logo||''}})})
+  .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'No se pudo crear el enlace');return d})})
+  .then(function(d){
+   savePending({id:d.id,ownerToken:d.ownerToken,fingerprint:fingerprint(),clientName:((el('client')||{}).value||'').trim(),createdAt:Date.now()});
+   var link=location.origin+location.pathname+'?firmar='+encodeURIComponent(d.id)+'#t='+encodeURIComponent(d.clientToken);
+   var text='Hola, te envío el presupuesto para que puedas revisarlo y firmarlo desde tu móvil:\n'+link;
+   status('✅ Enlace creado. Elige WhatsApp y envíaselo al cliente. Cuando firme, su firma aparecerá aquí sola.');
+   if(navigator.share){navigator.share({title:'Firmar presupuesto',text:text,url:link}).catch(function(){})}
+   else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
+  }).catch(function(e){status('⚠️ '+e.message)}).then(function(){btn.disabled=false});
+ };
+ var sub=el('epClientSigSubtitle');if(sub)sub.textContent='Aquí con el dedo o desde el móvil del cliente';
+ var hint=document.querySelector('.fsVoiceHint');if(hint&&hint.textContent.indexOf('Firma remota')<0)hint.innerHTML+=' <strong>Firma remota 16-12: el cliente firma desde su móvil.</strong>';
+ checkPending(false);setInterval(function(){checkPending(false)},20000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(addUI,300)});else setTimeout(addUI,300);
+window.__epRemoteSign={check:function(){return checkPending(true)},pending:pending};
+})();
+</script>
 </body></html>
