@@ -4737,7 +4737,7 @@ function addUI(){
   }).catch(function(e){status('⚠️ '+e.message)}).then(function(){btn.disabled=false});
  };
  var sub=el('epClientSigSubtitle');if(sub)sub.textContent='Aquí con el dedo o desde el móvil del cliente';
- var hint=document.querySelector('.fsVoiceHint');if(hint&&hint.textContent.indexOf('Firma remota')<0)hint.innerHTML+=' <strong>Firma remota protegida 16-12: el cliente firma desde su móvil con guardar, editar y cancelar.</strong>';
+ var hint=document.querySelector('.fsVoiceHint');if(hint&&hint.textContent.indexOf('Firma remota')<0)hint.innerHTML+=' <strong>Versión final 16-12: el cliente firma desde su móvil con guardar, editar y cancelar.</strong>';
  checkPending(false);setInterval(function(){checkPending(false)},20000);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(addUI,300)});else setTimeout(addUI,300);
