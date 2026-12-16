@@ -625,7 +625,7 @@ body.facundo-simple.facundo-advanced .view.active{display:block!important}
 <section class="panel" id="facundoSimple" aria-label="Crear presupuesto" style="display:block;visibility:visible;opacity:1">
 <span class="tag">ELECTRICISTA PRO</span><h2>Dime el trabajo.<br>Te devuelvo el presupuesto hecho.</h2><p class="sub">Escríbelo o díctalo en una frase. Yo redacto un presupuesto claro que vende el resultado, defiende tu precio y no entrega tu receta. Tú solo revisas y envías.</p>
 <textarea id="fsText" placeholder="Ej.: Para María, cambiar el cuadro, poner 12 focos LED y 6 enchufes en el salón, unas 7 horas y 25 km"></textarea>
-<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear mi presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>🎙️ Dictar trabajo</strong> solo escribe el trabajo y crea el presupuesto. <strong>🗣️ Control por voz</strong> solo obedece órdenes: «más corto», «precio novecientos», «baja», «pon cuadro», «crear PDF», «enviar por WhatsApp»… También pulso cualquier botón y relleno cualquier campo si me dices su nombre tal como se ve. <strong>Firma del cliente + memoria adaptativa 16-12 · Foto IA: di «foto» y toca Cámara o Galería; leo hasta 3 fotos en detalle.</strong></p><div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Foto» · «Cámara» · «Galería» · «Otra foto» · «Quita la foto» · «Crea con la foto»</li><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>
+<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear mi presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>🎙️ Dictar trabajo</strong> solo escribe el trabajo y crea el presupuesto. <strong>🗣️ Control por voz</strong> solo obedece órdenes: «más corto», «precio novecientos», «baja», «pon cuadro», «crear PDF», «enviar por WhatsApp»… También pulso cualquier botón y relleno cualquier campo si me dices su nombre tal como se ve. <strong>Firma del cliente protegida 16-12 · Foto IA: di «foto» y toca Cámara o Galería; leo hasta 3 fotos en detalle.</strong></p><div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Foto» · «Cámara» · «Galería» · «Otra foto» · «Quita la foto» · «Crea con la foto»</li><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>
 <label id="fsAiConsentWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.4;cursor:pointer"><input id="fsAiConsent" type="checkbox" style="width:22px;height:22px;margin-top:1px;flex:0 0 auto"><span><strong>Redacción inteligente</strong><br>Presupuestos con acabado profesional, en tu estilo. Al activarla aceptas que la descripción, un resumen de tu memoria (sin teléfono ni dirección) y, si usas la voz o una foto, tu audio para transcribirlo o la foto para entender el trabajo se envíen a Electricista Pro y OpenAI; ocultamos teléfonos, correos, DNI/NIE e IBAN detectados. Desactivada, todo se crea en tu móvil.</span></label><div id="fsStatus" role="status" aria-live="polite"></div>
 <div id="fsResult" aria-live="polite"></div>
 <div class="fsRefine" id="fsRefine"><button type="button" data-fs="detail" onclick="return fsRefineTap(this)">Más confianza</button><button type="button" data-fs="short" onclick="return fsRefineTap(this)">Más corto</button><button type="button" data-fs="pro" onclick="return fsRefineTap(this)">Más profesional</button><button type="button" data-fs="price" onclick="return fsRefineTap(this)">Cambiar precio</button><button type="button" data-fs="deadline" onclick="return fsRefineTap(this)">Cambiar plazo</button><button type="button" data-fs="add" onclick="return fsRefineTap(this)">Añadir algo</button><button type="button" data-fs="remove" aria-describedby="fsRefineHelp" title="Reduce el alcance para poder bajar el precio" onclick="return fsRefineTap(this)">Quitar una parte del trabajo</button></div><p class="fsRefineHelp" id="fsRefineHelp">¿El cliente quiere pagar menos? Quita una parte del trabajo para reducir el alcance y poder bajar el precio sin regalar el mismo trabajo.</p>
@@ -2660,7 +2660,7 @@ var qty={};['foco','enchufe','interruptor','punto','luminaria'].forEach(function
 return{jobs:jobs,phone:phone.replace(/\D/g,''),client:client,hours:hours||days*8||jobs.reduce(function(a,j){return a+j.hours},0),days:days,km:km,qty:qty,urgent:/urgente|hoy|ahora|sin luz/.test(low),iva:num(/iva\s*(\d+(?:[.,]\d+)?)/,low,21),matAmount:num(/material(?:es)?\s*(?:de\s*)?(\d+(?:[.,]\d+)?)\s*€/,low,0)}}
 function setPhases(phases){var box=el('phases');if(!box)return;box.innerHTML='';phases.forEach(function(p){var d=document.createElement('div');d.className='phase';d.innerHTML='<label>Título de fase</label><input class="ptitle"><label>Detalle</label><textarea class="pdetail"></textarea>';d.querySelector('.ptitle').value=p[0];d.querySelector('.pdetail').value=p[1];box.appendChild(d)})}
 function totals(){var base=Math.max(0,(+val('labor')||0)+(+val('materials')||0)+(+val('travel')||0)-(+val('discount')||0));var iva=base*((+val('iva')||0)/100);return{base:base,iva:iva,total:base+iva}}
-function quality(){var checks=[!!val('client'),!!val('title'),val('intro').length>50,document.querySelectorAll('.phase').length>=2,val('includes').length>25,val('excludes').length>20,!!val('deadline'),!!val('warranty'),!!val('payTerms'),totals().total>0];var score=Math.round(checks.filter(Boolean).length/checks.length*100);el('v11Score').textContent=score;el('v11Bar').style.width=score+'%';return score}
+function quality(){var checks=[!!val('client'),!!val('title'),val('intro').length>50,document.querySelectorAll('.phase').length>=2,val('includes').length>25,val('excludes').length>20,!!val('deadline'),!!val('warranty'),!!val('payTerms'),totals().total>0];var score=Math.round(checks.filter(Boolean).length/checks.length*100);var qs=el('v11Score'),qb=el('v11Bar');if(qs)qs.textContent=score;if(qb)qb.style.width=score+'%';return score}
 function create(){var t=val('v11Cmd');if(!t){out('Cuéntame el trabajo en una frase. Ejemplo: “Para María, cambiar cuadro y 12 focos LED, 7 horas, 25 km”.');el('v11Cmd').focus();return}
 var p=parse(t),d=db(),rates=d.rates||{hour:38,km:.55,travelMin:25,urgent:25,minJob:60};
 var title=p.jobs.map(function(j){return j.title}).join(' + '),phases=[];p.jobs.forEach(function(j){j.phases.forEach(function(x){phases.push(x)})});
@@ -2771,7 +2771,7 @@ var home=document.getElementById('view-home');if(!home)return;
 var sec=document.getElementById('facundoSimple');var secWasStatic=!!sec;if(!sec){sec=document.createElement('section');sec.className='panel';sec.id='facundoSimple';sec.setAttribute('aria-label','Crear presupuesto');
 sec.innerHTML='<span class="tag">ELECTRICISTA PRO</span><h2>Dime el trabajo.<br>Te devuelvo el presupuesto hecho.</h2><p class="sub">Escríbelo o díctalo en una frase. Yo redacto un presupuesto claro que vende el resultado, defiende tu precio y no entrega tu receta. Tú solo revisas y envías.</p>'
 +'<textarea id="fsText" placeholder="Ej.: Para María, cambiar el cuadro, poner 12 focos LED y 6 enchufes en el salón, unas 7 horas y 25 km"></textarea>'
-+'<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear mi presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>🎙️ Dictar trabajo</strong> solo escribe el trabajo y crea el presupuesto. <strong>🗣️ Control por voz</strong> solo obedece órdenes: «más corto», «precio novecientos», «baja», «pon cuadro», «crear PDF», «enviar por WhatsApp»… También pulso cualquier botón y relleno cualquier campo si me dices su nombre tal como se ve. <strong>Firma del cliente + memoria adaptativa 16-12 · Foto IA: di «foto» y toca Cámara o Galería; leo hasta 3 fotos en detalle.</strong></p>'
++'<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear mi presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>🎙️ Dictar trabajo</strong> solo escribe el trabajo y crea el presupuesto. <strong>🗣️ Control por voz</strong> solo obedece órdenes: «más corto», «precio novecientos», «baja», «pon cuadro», «crear PDF», «enviar por WhatsApp»… También pulso cualquier botón y relleno cualquier campo si me dices su nombre tal como se ve. <strong>Firma del cliente protegida 16-12 · Foto IA: di «foto» y toca Cámara o Galería; leo hasta 3 fotos en detalle.</strong></p>'
 +'<div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Foto» · «Cámara» · «Galería» · «Otra foto» · «Quita la foto» · «Crea con la foto»</li><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>'
 +'<label id="fsAiConsentWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.4;cursor:pointer"><input id="fsAiConsent" type="checkbox" style="width:22px;height:22px;margin-top:1px;flex:0 0 auto"><span><strong>Redacción inteligente</strong><br>Presupuestos con acabado profesional, en tu estilo. Al activarla aceptas que la descripción, un resumen de tu memoria (sin teléfono ni dirección) y, si usas la voz o una foto, tu audio para transcribirlo o la foto para entender el trabajo se envíen a Electricista Pro y OpenAI; ocultamos teléfonos, correos, DNI/NIE e IBAN detectados. Desactivada, todo se crea en tu móvil.</span></label>'
 +'<div id="fsStatus" role="status" aria-live="polite"></div>'
@@ -4440,7 +4440,7 @@ var details=document.createElement('details');details.id='epClientSig';
 details.style.cssText='margin-top:14px;background:linear-gradient(160deg,#06281f,#0b3b2e 58%,#102f52);border:1px solid rgba(110,231,183,.42);border-radius:26px;padding:0;color:#d1fae5;box-shadow:0 22px 48px rgba(2,12,27,.3);overflow:hidden';
 details.innerHTML='<summary id="epClientSigSummary" style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:18px;min-height:76px;box-sizing:border-box"><span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:linear-gradient(145deg,#34d399,#059669);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px rgba(5,150,105,.35);font-size:26px">✍️</span><span style="flex:1;min-width:0"><span style="display:block;color:#fff;font-size:19px;font-weight:950;letter-spacing:-.02em">Firma del cliente</span><span id="epClientSigSubtitle" style="display:block;margin-top:3px;color:#a7f3d0;font-size:14px;line-height:1.35">Que firme aquí con el dedo y sale en el PDF</span></span><span id="epClientSigPill" style="flex:0 0 auto;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 10px;color:#ecfdf5;font-size:12px;font-weight:900;background:rgba(255,255,255,.1)">Sin firmar</span></summary>'
 +'<div style="padding:0 18px 18px">'
-+'<p style="margin:0 0 14px;color:#d1fae5;font-size:14.5px;line-height:1.45">Pásale el móvil al cliente: nombre, firma con el dedo y <strong>Guardar aceptación</strong>. Queda protegida y se añade sola al final del presupuesto y del PDF. Si cambias el presupuesto después, te pediré firmarlo otra vez.</p>'
++'<p style="margin:0 0 14px;color:#d1fae5;font-size:14.5px;line-height:1.45">Pásale el móvil al cliente: nombre, firma con el dedo y <strong>Guardar firma</strong>. Queda protegida y se añade sola al final del presupuesto y del PDF. Si cambias el presupuesto después, te pediré firmarlo otra vez.</p>'
 +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">'
 +'<div><label style="display:block;margin:0 0 7px;font-weight:900;color:#fff;font-size:14px" for="epClientName">Nombre del cliente</label><input id="epClientName" autocomplete="name" placeholder="Ej.: María García" style="width:100%;box-sizing:border-box;min-height:58px;border:2px solid rgba(255,255,255,.16);border-radius:16px;padding:13px 15px;font-size:16px;background:#fff;color:#10233f;outline:none"></div>'
 +'<div><label style="display:block;margin:0 0 7px;font-weight:900;color:#fff;font-size:14px" for="epClientDate">Fecha</label><input id="epClientDate" type="date" style="width:100%;box-sizing:border-box;min-height:58px;border:2px solid rgba(255,255,255,.16);border-radius:16px;padding:13px 15px;font-size:16px;background:#fff;color:#10233f;outline:none"></div></div>'
@@ -4454,7 +4454,7 @@ details.innerHTML='<summary id="epClientSigSummary" style="cursor:pointer;list-s
 +'<div id="epClientLock" style="display:none;position:absolute;right:12px;top:12px;align-items:center;gap:6px;background:#10233f;color:#fff;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:950;box-shadow:0 8px 20px rgba(2,12,27,.25);pointer-events:none">🔒 Firmado</div></div>'
 +'<div style="display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px;margin-top:12px">'
 +'<button type="button" id="epClientEdit" style="display:none;grid-column:1/-1;min-height:58px;border:0;border-radius:16px;background:linear-gradient(145deg,#34d399,#059669);color:#fff;font-weight:950;font-size:16px">✏️ Editar firma del cliente</button>'
-+'<button type="button" id="epClientSave" style="min-height:58px;border:0;border-radius:16px;background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;font-weight:950;font-size:16px">✓ Guardar aceptación</button>'
++'<button type="button" id="epClientSave" style="min-height:58px;border:0;border-radius:16px;background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;font-weight:950;font-size:16px">✓ Guardar firma</button>'
 +'<button type="button" id="epClientCancel" style="display:none;min-height:58px;border:1px solid rgba(255,255,255,.24);border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font-weight:900">Cancelar</button>'
 +'<button type="button" id="epClientUndo" style="min-height:58px;border:1px solid rgba(255,255,255,.24);border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font-weight:900">↩ Deshacer</button>'
 +'<button type="button" id="epClientClear" style="min-height:58px;border:1px solid rgba(255,255,255,.24);border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font-weight:900">Borrar</button></div>'
@@ -4524,7 +4524,7 @@ function finish(e){
  if(!drawing)return;
  if(e&&e.pointerId!=null&&activePointer!=='touch'&&e.pointerId!==activePointer)return;
  if(e)e.preventDefault();drawing=false;activePointer=null;
- say('Firma dibujada. Pulsa «Guardar aceptación».');
+ say('Firma dibujada. Pulsa «Guardar firma».');
 }
 canvas.addEventListener('pointerdown',start,{passive:false});canvas.addEventListener('pointermove',move,{passive:false});
 canvas.addEventListener('pointerup',finish,{passive:false});canvas.addEventListener('pointercancel',finish,{passive:false});
@@ -4533,7 +4533,7 @@ canvas.addEventListener('touchend',finish,{passive:false});canvas.addEventListen
 canvas.addEventListener('mousedown',start);canvas.addEventListener('mousemove',move);window.addEventListener('mouseup',finish);
 el('epClientEdit').addEventListener('click',function(){
  editBackup=Object.assign({},data);editing=true;strokes=[];refresh();
- say('✏️ Editando la firma del cliente. Nada se guarda hasta pulsar «Guardar aceptación»; «Cancelar» recupera la anterior.');
+ say('✏️ Editando la firma del cliente. Nada se guarda hasta pulsar «Guardar firma»; «Cancelar» recupera la anterior.');
  try{canvas.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
 });
 el('epClientCancel').addEventListener('click',function(){
@@ -4560,7 +4560,7 @@ el('epClientUndo').addEventListener('click',function(){
 });
 el('epClientClear').addEventListener('click',function(){
  if(!editing)return;strokes=[];hasInk=false;blank();refresh();
- say(editBackup?'Recuadro borrado. Dibuja la nueva y pulsa «Guardar aceptación», o «Cancelar» para recuperar la anterior.':'Firma borrada. El cliente puede dibujar otra.');
+ say(editBackup?'Recuadro borrado. Dibuja la nueva y pulsa «Guardar firma», o «Cancelar» para recuperar la anterior.':'Firma borrada. El cliente puede dibujar otra.');
 });
 details.addEventListener('toggle',function(){
  if(details.open){if(!nameInput.value)nameInput.value=val('client')||'';if(!dateInput.value)dateInput.value=today();refresh()}
@@ -4585,28 +4585,114 @@ function fingerprint(){var txt=quoteText(),src=txt+'|'+((el('client')||{}).value
 var params=new URLSearchParams(location.search),signId=params.get('firmar'),clientToken=(location.hash.match(/t=([^&]+)/)||[])[1]||'';
 if(signId&&clientToken){showClient(signId,decodeURIComponent(clientToken));return}
 function showClient(id,token){
- document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Firmar presupuesto</title></head><body style="margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#07182e;color:#fff"><main style="max-width:760px;margin:auto;padding:22px 16px 40px"><h1 style="font-size:30px;margin:8px 0">✍️ Firmar presupuesto</h1><p id="msg" style="color:#bfdbfe;line-height:1.5">Cargando tu presupuesto…</p><section id="quote" style="display:none;background:#fff;color:#10233f;border-radius:22px;padding:20px;white-space:pre-wrap;line-height:1.55"></section><section id="form" style="display:none;margin-top:18px"><label style="font-weight:900">Tu nombre y apellidos</label><input id="name" autocomplete="name" style="width:100%;box-sizing:border-box;min-height:58px;margin:8px 0 16px;border:0;border-radius:16px;padding:14px;font-size:17px"><label style="font-weight:900">Dibuja tu firma con el dedo</label><canvas id="canvas" width="1000" height="360" style="display:block;width:100%;height:210px;background:#fff;border-radius:20px;margin-top:8px;touch-action:none"></canvas><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><button id="clear" style="min-height:56px;border-radius:16px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;font-weight:900">Borrar</button><button id="send" style="min-height:56px;border:0;border-radius:16px;background:#16a34a;color:#fff;font-weight:950;font-size:17px">✓ Firmar y enviar</button></div><label style="display:flex;gap:10px;margin-top:16px;line-height:1.45"><input id="accept" type="checkbox" style="width:24px;height:24px;flex:0 0 24px"><span>Acepto este presupuesto y quiero que se realice el trabajo en las condiciones indicadas.</span></label><p style="color:#93c5fd;font-size:13px;line-height:1.45">🔒 Enlace privado y temporal. Firma sencilla de conformidad, no firma electrónica cualificada.</p></section></main></body>';
- var msg=el('msg'),canvas=el('canvas'),ctx=canvas.getContext('2d'),drawing=false,last=null,ink=false;
- function blank(){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#10233f';ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round';ink=false} blank();
- function pos(e){var t=(e.touches&&e.touches[0])||e,r=canvas.getBoundingClientRect();return{x:(t.clientX-r.left)*canvas.width/r.width,y:(t.clientY-r.top)*canvas.height/r.height}}
- canvas.addEventListener('pointerdown',function(e){e.preventDefault();drawing=true;last=pos(e);ink=true;ctx.beginPath();ctx.arc(last.x,last.y,3.5,0,7);ctx.fillStyle='#10233f';ctx.fill()},{passive:false});
- canvas.addEventListener('pointermove',function(e){if(!drawing)return;e.preventDefault();var p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p},{passive:false});
- window.addEventListener('pointerup',function(){drawing=false}); el('clear').onclick=blank;
+ /* Overlay sobre la app: NO se destruye el DOM (antes documentElement.innerHTML
+    dejaba temporizadores buscando elementos borrados: error v11Score null). */
+ window.__epSigningClient=true;document.title='Firmar presupuesto';
+ var overlay=document.createElement('div');overlay.id='epSignOverlay';
+ overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Firmar presupuesto');
+ overlay.style.cssText='position:fixed;inset:0;z-index:2147483647;overflow:auto;-webkit-overflow-scrolling:touch;background:#07182e;color:#fff;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif';
+ overlay.innerHTML='<main style="max-width:760px;margin:auto;padding:22px 16px 40px;box-sizing:border-box"><h1 style="font-size:30px;margin:8px 0">✍️ Firmar presupuesto</h1><p id="epSignMsg" role="status" aria-live="polite" style="color:#bfdbfe;line-height:1.5">Cargando tu presupuesto…</p><section id="epSignQuote" style="display:none;background:#fff;color:#10233f;border-radius:22px;padding:20px;white-space:pre-wrap;line-height:1.55"></section><section id="epSignForm" style="display:none;margin-top:18px"><label style="font-weight:900" for="epSignName">Tu nombre y apellidos</label><input id="epSignName" autocomplete="name" style="width:100%;box-sizing:border-box;min-height:58px;margin:8px 0 16px;border:0;border-radius:16px;padding:14px;font-size:17px"><div style="display:flex;align-items:end;justify-content:space-between;gap:12px"><label style="font-weight:900">Dibuja tu firma con el dedo</label><span id="epSignLockState" style="color:#a7f3d0;font-size:12.5px;font-weight:800">Dibuja con el dedo</span></div><div style="position:relative;margin-top:8px"><canvas id="epSignCanvas" width="1000" height="360" aria-label="Dibuja tu firma con el dedo" style="display:block;width:100%;height:210px;background:#fff;border-radius:20px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"></canvas><div id="epSignLock" style="display:none;position:absolute;right:12px;top:12px;background:#10233f;color:#fff;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:950;pointer-events:none">🔒 Firmado y protegido</div></div>'
+ +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">'
+ +'<button type="button" id="epSignEdit" style="display:none;grid-column:1/-1;min-height:58px;border:0;border-radius:16px;background:linear-gradient(145deg,#34d399,#059669);color:#fff;font-weight:950;font-size:16px">✏️ Editar firma</button>'
+ +'<button type="button" id="epSignSave" style="min-height:58px;border:0;border-radius:16px;background:linear-gradient(145deg,#22c55e,#15803d);color:#fff;font-weight:950;font-size:16px">✓ Guardar firma</button>'
+ +'<button type="button" id="epSignCancel" style="display:none;min-height:58px;border:1px solid rgba(255,255,255,.3);border-radius:16px;background:rgba(255,255,255,.12);color:#fff;font-weight:900">Cancelar</button>'
+ +'<button type="button" id="epSignUndo" style="min-height:56px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:900">↩ Deshacer</button>'
+ +'<button type="button" id="epSignClear" style="min-height:56px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:900">Borrar</button>'
+ +'<button type="button" id="epSignSend" style="grid-column:1/-1;min-height:60px;border:0;border-radius:16px;background:linear-gradient(145deg,#2563eb,#1d4ed8);color:#fff;font-weight:950;font-size:17px">✓ Firmar y enviar</button></div>'
+ +'<label style="display:flex;gap:10px;margin-top:16px;line-height:1.45"><input id="epSignAccept" type="checkbox" style="width:24px;height:24px;flex:0 0 24px"><span>Acepto este presupuesto y quiero que se realice el trabajo en las condiciones indicadas.</span></label><p style="color:#93c5fd;font-size:13px;line-height:1.45">🔒 Enlace privado y temporal. Al guardar, tu firma queda protegida: solo cambia si pulsas «Editar firma». Firma sencilla de conformidad, no firma electrónica cualificada.</p></section></main>';
+ document.body.appendChild(overlay);
+ var prevOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+ var msg=el('epSignMsg'),canvas=el('epSignCanvas'),ctx=canvas.getContext&&canvas.getContext('2d');
+ var nameEl=el('epSignName'),acceptEl=el('epSignAccept'),lockEl=el('epSignLock'),lockStateEl=el('epSignLockState');
+ var editBtn=el('epSignEdit'),saveBtn=el('epSignSave'),cancelBtn=el('epSignCancel'),undoBtn=el('epSignUndo'),clearBtn=el('epSignClear'),sendBtn=el('epSignSend');
+ var drawing=false,last=null,ink=false,editing=true,saved=null,backup=null,strokes=[],activeId=null;
+ function styleCtx(){if(!ctx)return;ctx.strokeStyle='#10233f';ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round'}
+ function blank(){if(!ctx)return;ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);styleCtx();ink=false}
+ function refresh(){
+  var locked=!editing&&!!saved;
+  canvas.style.pointerEvents=locked?'none':'auto';canvas.setAttribute('aria-disabled',locked?'true':'false');
+  lockEl.style.display=locked?'block':'none';nameEl.disabled=locked;
+  editBtn.style.display=locked?'block':'none';
+  saveBtn.style.display=locked?'none':'block';
+  cancelBtn.style.display=editing&&backup?'block':'none';
+  undoBtn.style.display=locked?'none':'block';
+  clearBtn.style.display=locked?'none':'block';
+  lockStateEl.textContent=locked?'🔒 Guardada y protegida':(backup?'Editando · guarda o cancela':'Dibuja con el dedo');
+ }
+ function drawImage(src,done){blank();if(!src){ink=false;if(done)done();return}var img=new Image();img.onload=function(){try{ctx.drawImage(img,0,0,canvas.width,canvas.height);styleCtx();ink=true}catch(e){}if(done)done()};img.onerror=function(){if(done)done()};img.src=src}
+ blank();refresh();
+ function pos(e){var t=(e.touches&&e.touches[0])||(e.changedTouches&&e.changedTouches[0])||e,r=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(canvas.width,(t.clientX-r.left)*canvas.width/Math.max(1,r.width))),y:Math.max(0,Math.min(canvas.height,(t.clientY-r.top)*canvas.height/Math.max(1,r.height)))}}
+ function start(e){
+  if(!editing){msg.textContent='🔒 Tu firma está protegida. Pulsa «Editar firma» para cambiarla.';return}
+  if(!ctx){msg.textContent='Este navegador no deja dibujar la firma aquí.';return}
+  if(e.pointerId!=null&&activeId!=null&&e.pointerId!==activeId)return;
+  e.preventDefault();try{strokes.push(canvas.toDataURL('image/jpeg',0.92));if(strokes.length>20)strokes.shift()}catch(err){}
+  drawing=true;activeId=e.pointerId!=null?e.pointerId:'touch';last=pos(e);ink=true;styleCtx();
+  ctx.beginPath();ctx.arc(last.x,last.y,3.5,0,Math.PI*2);ctx.fillStyle='#10233f';ctx.fill();
+  try{if(e.pointerId!=null&&canvas.setPointerCapture)canvas.setPointerCapture(e.pointerId)}catch(err){}
+ }
+ function move(e){
+  if(!drawing||!ctx)return;
+  if(e.pointerId!=null&&activeId!=='touch'&&e.pointerId!==activeId)return;
+  e.preventDefault();var p=pos(e);if(Math.abs(p.x-last.x)+Math.abs(p.y-last.y)<1)return;
+  styleCtx();ctx.beginPath();ctx.moveTo(last.x,last.y);
+  var mid={x:(last.x+p.x)/2,y:(last.y+p.y)/2};ctx.quadraticCurveTo(last.x,last.y,mid.x,mid.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;
+ }
+ function finish(e){
+  if(!drawing)return;
+  if(e&&e.pointerId!=null&&activeId!=='touch'&&e.pointerId!==activeId)return;
+  if(e)e.preventDefault();drawing=false;activeId=null;
+  msg.textContent=backup?'Firma modificada. Pulsa «Guardar firma» para conservarla o «Cancelar» para recuperar la anterior.':'Firma dibujada. Pulsa «Guardar firma» para protegerla.';
+ }
+ canvas.addEventListener('pointerdown',start,{passive:false});canvas.addEventListener('pointermove',move,{passive:false});
+ canvas.addEventListener('pointerup',finish,{passive:false});canvas.addEventListener('pointercancel',finish,{passive:false});
+ canvas.addEventListener('touchstart',start,{passive:false});canvas.addEventListener('touchmove',move,{passive:false});
+ canvas.addEventListener('touchend',finish,{passive:false});canvas.addEventListener('touchcancel',finish,{passive:false});
+ canvas.addEventListener('mousedown',start);canvas.addEventListener('mousemove',move);window.addEventListener('mouseup',finish);
+ clearBtn.onclick=function(){
+  if(!editing)return;strokes=[];blank();refresh();
+  msg.textContent=backup?'Recuadro borrado. Dibuja la nueva y pulsa «Guardar firma», o «Cancelar» para recuperar la anterior.':'Firma borrada. Dibuja otra cuando quieras.';
+ };
+ undoBtn.onclick=function(){
+  if(!editing)return;var prev=strokes.pop();
+  if(!prev){msg.textContent='No hay trazos para deshacer.';return}
+  drawImage(prev,function(){ink=strokes.length>0;msg.textContent='Último trazo deshecho.'});
+ };
+ saveBtn.onclick=function(){
+  if(!nameEl.value.trim()){msg.textContent='Escribe tu nombre y apellidos y luego pulsa «Guardar firma».';nameEl.focus();return}
+  if(!ink||!ctx){msg.textContent='Dibuja tu firma en el recuadro blanco y luego pulsa «Guardar firma».';return}
+  try{saved={name:nameEl.value.trim(),signature:canvas.toDataURL('image/jpeg',0.9)}}catch(e){msg.textContent='No se pudo guardar la firma en este móvil.';return}
+  backup=null;editing=false;strokes=[];refresh();
+  msg.textContent='✅ Firma guardada y protegida. Marca la aceptación y pulsa «Firmar y enviar». Para cambiarla, pulsa «Editar firma».';
+ };
+ editBtn.onclick=function(){
+  backup=saved?{name:saved.name,signature:saved.signature}:null;editing=true;strokes=[];refresh();
+  msg.textContent='✏️ Editando tu firma. Nada se guarda hasta pulsar «Guardar firma»; «Cancelar» recupera la anterior.';
+  try{canvas.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+ };
+ cancelBtn.onclick=function(){
+  if(backup){saved={name:backup.name,signature:backup.signature};nameEl.value=backup.name}
+  backup=null;editing=!saved;strokes=[];
+  drawImage(saved?saved.signature:'',function(){refresh()});refresh();
+  msg.textContent='↩️ Cambios cancelados. Tu firma anterior sigue guardada y protegida.';
+ };
  fetch(API+'?id='+encodeURIComponent(id)+'&token='+encodeURIComponent(token)).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Enlace no válido');return d})}).then(function(d){
   if(d.status==='signed'){msg.textContent='✅ Este presupuesto ya está firmado. Gracias.';return}
-  msg.textContent='Revisa el presupuesto, firma con el dedo y pulsa «Firmar y enviar».';
-  var q=el('quote');q.style.display='block';q.textContent=d.quote+(d.electrician&&d.electrician.name?'\n\nFirmado por\n'+d.electrician.name+(d.electrician.contact?'\n'+d.electrician.contact:''):'');
-  if(d.electrician&&d.electrician.signature){var img=document.createElement('img');img.src=d.electrician.signature;img.style.cssText='display:block;max-width:250px;max-height:84px;object-fit:contain;margin-top:12px';q.appendChild(img)}
-  el('name').value=d.clientName||'';el('form').style.display='block';
+  msg.textContent='Revisa el presupuesto, dibuja tu firma, pulsa «Guardar firma» y después «Firmar y enviar».';
+  var q=el('epSignQuote');q.style.display='block';q.textContent=d.quote+(d.electrician&&d.electrician.name?'\n\nFirmado por\n'+d.electrician.name+(d.electrician.contact?'\n'+d.electrician.contact:''):'');
+  if(d.electrician&&d.electrician.signature){var img=document.createElement('img');img.src=d.electrician.signature;img.alt='Firma del electricista';img.style.cssText='display:block;max-width:250px;max-height:84px;object-fit:contain;margin-top:12px';q.appendChild(img)}
+  nameEl.value=d.clientName||'';el('epSignForm').style.display='block';refresh();
  }).catch(function(e){msg.textContent='⚠️ '+e.message});
- el('send').onclick=function(){
-  if(!el('name').value.trim()||!ink||!el('accept').checked){msg.textContent='Escribe tu nombre, dibuja tu firma y marca la aceptación.';window.scrollTo(0,0);return}
-  el('send').disabled=true;msg.textContent='Enviando tu firma…';
-  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'sign',id:id,token:token,name:el('name').value.trim(),signature:canvas.toDataURL('image/jpeg',0.9),accepted:true})})
+ sendBtn.onclick=function(){
+  if(editing||!saved){msg.textContent='Primero dibuja tu firma y pulsa «Guardar firma» para protegerla. Después pulsa «Firmar y enviar».';try{saveBtn.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}return}
+  if(!acceptEl.checked){msg.textContent='Marca la aceptación del presupuesto y pulsa «Firmar y enviar».';return}
+  sendBtn.disabled=true;editBtn.disabled=true;msg.textContent='Enviando tu firma…';
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'sign',id:id,token:token,name:saved.name,signature:saved.signature,accepted:true})})
   .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'No se pudo enviar');return d})})
-  .then(function(){el('form').style.display='none';msg.textContent='✅ ¡Firmado! Tu firma ya le ha llegado al electricista. Gracias.'})
-  .catch(function(e){el('send').disabled=false;msg.textContent='⚠️ '+e.message});
+  .then(function(){el('epSignForm').style.display='none';msg.textContent='✅ ¡Firmado! Tu firma ya le ha llegado al electricista. Gracias.'})
+  .catch(function(e){sendBtn.disabled=false;editBtn.disabled=false;msg.textContent='⚠️ '+e.message});
  };
+ window.__epSignClient={state:function(){return{editing:editing,locked:!editing&&!!saved,hasSaved:!!saved,ink:ink,overlay:!!el('epSignOverlay')}}};
 }
 /* Electricista: crear enlace + comprobar firma */
 function status(m){var s=el('epRemoteStatus');if(s){s.textContent=m;s.style.display=m?'block':'none'}}
@@ -4651,7 +4737,7 @@ function addUI(){
   }).catch(function(e){status('⚠️ '+e.message)}).then(function(){btn.disabled=false});
  };
  var sub=el('epClientSigSubtitle');if(sub)sub.textContent='Aquí con el dedo o desde el móvil del cliente';
- var hint=document.querySelector('.fsVoiceHint');if(hint&&hint.textContent.indexOf('Firma remota')<0)hint.innerHTML+=' <strong>Firma remota 16-12: el cliente firma desde su móvil.</strong>';
+ var hint=document.querySelector('.fsVoiceHint');if(hint&&hint.textContent.indexOf('Firma remota')<0)hint.innerHTML+=' <strong>Firma remota protegida 16-12: el cliente firma desde su móvil con guardar, editar y cancelar.</strong>';
  checkPending(false);setInterval(function(){checkPending(false)},20000);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(addUI,300)});else setTimeout(addUI,300);
