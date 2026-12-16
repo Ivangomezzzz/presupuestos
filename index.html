@@ -582,7 +582,7 @@ body.facundo-simple.facundo-advanced .view.active{display:block!important}
 <section class="panel" id="facundoSimple" aria-label="Crear presupuesto" style="display:block;visibility:visible;opacity:1">
 <span class="tag">ELECTRICISTA PRO</span><h2>Dime el trabajo.<br>Te devuelvo el presupuesto hecho.</h2><p class="sub">Escríbelo o díctalo en una frase. Yo redacto un presupuesto claro que vende el resultado, defiende tu precio y no entrega tu receta. Tú solo revisas y envías.</p>
 <textarea id="fsText" placeholder="Ej.: Para María, cambiar el cuadro, poner 12 focos LED y 6 enchufes en el salón, unas 7 horas y 25 km"></textarea>
-<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear mi presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>🎙️ Dictar trabajo</strong> solo escribe el trabajo y crea el presupuesto. <strong>🗣️ Control por voz</strong> solo obedece órdenes: «más corto», «precio novecientos», «baja», «pon cuadro», «crear PDF», «enviar por WhatsApp»… También pulso cualquier botón y relleno cualquier campo si me dices su nombre tal como se ve. <strong>Voz actualizada 16-12.</strong></p><div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>
+<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear mi presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>🎙️ Dictar trabajo</strong> solo escribe el trabajo y crea el presupuesto. <strong>🗣️ Control por voz</strong> solo obedece órdenes: «más corto», «precio novecientos», «baja», «pon cuadro», «crear PDF», «enviar por WhatsApp»… También pulso cualquier botón y relleno cualquier campo si me dices su nombre tal como se ve. <strong>Voz total ampliada 16-12.</strong></p><div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>
 <label id="fsAiConsentWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.4;cursor:pointer"><input id="fsAiConsent" type="checkbox" style="width:22px;height:22px;margin-top:1px;flex:0 0 auto"><span><strong>Redacción inteligente</strong><br>Presupuestos con acabado profesional, en tu estilo. Al activarla aceptas que la descripción, un resumen de tu memoria (sin teléfono ni dirección) y, si usas la voz, tu audio para transcribirlo se envíen a Electricista Pro y OpenAI; ocultamos teléfonos, correos, DNI/NIE e IBAN detectados. Desactivada, todo se crea en tu móvil.</span></label><div id="fsStatus" role="status" aria-live="polite"></div>
 <div id="fsResult" aria-live="polite"></div>
 <div class="fsRefine" id="fsRefine"><button type="button" data-fs="detail" onclick="return fsRefineTap(this)">Más confianza</button><button type="button" data-fs="short" onclick="return fsRefineTap(this)">Más corto</button><button type="button" data-fs="pro" onclick="return fsRefineTap(this)">Más profesional</button><button type="button" data-fs="price" onclick="return fsRefineTap(this)">Cambiar precio</button><button type="button" data-fs="deadline" onclick="return fsRefineTap(this)">Cambiar plazo</button><button type="button" data-fs="add" onclick="return fsRefineTap(this)">Añadir algo</button><button type="button" data-fs="remove" aria-describedby="fsRefineHelp" title="Reduce el alcance para poder bajar el precio" onclick="return fsRefineTap(this)">Quitar una parte del trabajo</button></div><p class="fsRefineHelp" id="fsRefineHelp">¿El cliente quiere pagar menos? Quita una parte del trabajo para reducir el alcance y poder bajar el precio sin regalar el mismo trabajo.</p>
@@ -2729,8 +2729,8 @@ var home=document.getElementById('view-home');if(!home)return;
 var sec=document.getElementById('facundoSimple');var secWasStatic=!!sec;if(!sec){sec=document.createElement('section');sec.className='panel';sec.id='facundoSimple';sec.setAttribute('aria-label','Crear presupuesto');
 sec.innerHTML='<span class="tag">ELECTRICISTA PRO</span><h2>Dime el trabajo.<br>Te devuelvo el presupuesto hecho.</h2><p class="sub">Escríbelo o díctalo en una frase. Yo redacto un presupuesto claro que vende el resultado, defiende tu precio y no entrega tu receta. Tú solo revisas y envías.</p>'
 +'<textarea id="fsText" placeholder="Ej.: Para María, cambiar el cuadro, poner 12 focos LED y 6 enchufes en el salón, unas 7 horas y 25 km"></textarea>'
-+'<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear mi presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>🎙️ Dictar trabajo</strong> solo escribe el trabajo y crea el presupuesto. <strong>🗣️ Control por voz</strong> solo obedece órdenes: «más corto», «precio novecientos», «baja», «pon cuadro», «crear PDF», «enviar por WhatsApp»… También pulso cualquier botón y relleno cualquier campo si me dices su nombre tal como se ve. <strong>Voz actualizada 16-12.</strong></p>'
-+'<div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>'
++'<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear mi presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>🎙️ Dictar trabajo</strong> solo escribe el trabajo y crea el presupuesto. <strong>🗣️ Control por voz</strong> solo obedece órdenes: «más corto», «precio novecientos», «baja», «pon cuadro», «crear PDF», «enviar por WhatsApp»… También pulso cualquier botón y relleno cualquier campo si me dices su nombre tal como se ve. <strong>Voz total ampliada 16-12.</strong></p>'
++'<div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>'
 +'<label id="fsAiConsentWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.4;cursor:pointer"><input id="fsAiConsent" type="checkbox" style="width:22px;height:22px;margin-top:1px;flex:0 0 auto"><span><strong>Redacción inteligente</strong><br>Presupuestos con acabado profesional, en tu estilo. Al activarla aceptas que la descripción, un resumen de tu memoria (sin teléfono ni dirección) y, si usas la voz, tu audio para transcribirlo se envíen a Electricista Pro y OpenAI; ocultamos teléfonos, correos, DNI/NIE e IBAN detectados. Desactivada, todo se crea en tu móvil.</span></label>'
 +'<div id="fsStatus" role="status" aria-live="polite"></div>'
 +'<div id="fsResult" aria-live="polite"></div>'
@@ -3605,12 +3605,141 @@ function voiceFocusStep(dir){
  return 'focus-step';
 }
 
+/* ===== Voz total ampliada: todas las áreas, órdenes naturales y encadenadas ===== */
+function voiceClickLabel(label){var cs=voiceCandidates(label,['button']);var ex=cs.filter(function(c){return voiceClean(c.label)===voiceClean(label)});if(ex.length)return voiceActCandidate(ex[0],'pulsa');var r=voiceGeneric(label,['button'],'pulsa');if(r)return r;voiceSay('No encuentro «'+label+'» en la app. Di «qué botones hay».');return 'label-unknown'}
+function voiceOpenArea(label){var r=voiceGoTarget(label);if(r)return r;return voiceClickLabel(label)}
+function voiceResultText(){var r=el('fsResult');return r?String(r.textContent||''):''}
+function voiceExtraCommand(clean,original,lowNum){
+ var m;
+ /* Encadenadas: «pon cuadro y luego envíalo por WhatsApp», «baja y crea PDF» */
+ if(!/^(recuerda|anade|quita|rellena|escribe|dicta en|nunca|siempre|no digas)/.test(clean)){
+  var parts=null;
+  if(/ y luego | luego | y despues | despues |; /.test(clean))parts=clean.split(/ y luego | luego | y despues | despues |; /);
+  else{m=clean.match(/^(.+?) y (baja|sube|crea|crear|envia|envialo|manda|mandalo|pulsa|abre|ve|pon|mas |precio|pdf|whatsapp|copia|comparte|guarda|lee|cierra|confirma|guardar|crear pdf)(.*)$/);if(m&&m[1].length<=40)parts=[m[1],(m[2]+m[3]).trim()]}
+  if(parts&&parts.length>1&&parts.every(function(p){return p.trim().length>=2})){
+   var outs=[];for(var pi=0;pi<parts.length;pi++){outs.push(executeVoiceCommand(parts[pi].trim()))}
+   return 'compound:'+outs.join(',');
+  }
+ }
+ /* Repetir / estado */
+ if(/^(repite|otra vez|hazlo otra vez|repetir|lo mismo)$/.test(clean)){
+  if(window.__voiceLastCmd&&window.__voiceLastCmd!==clean)return executeVoiceCommand(window.__voiceLastCmd);
+  voiceSay('No hay una orden anterior que repetir.');return 'repeat-none';
+ }
+ if(/^(cuanto cuesta|cuanto es|total|precio total|que precio tiene|cuanto sale)/.test(clean)){
+  if(!voiceHasResult())return voiceNeedResult();
+  var tm=voiceResultText().match(/TOTAL A PAGAR:\s*([0-9.,]+\s*€)/i);
+  voiceSay(tm?'💶 Total a pagar: '+tm[1]+'.':'No veo el total todavía; crea el presupuesto primero.');return 'query-total';
+ }
+ if(/^(que pone en la caja|que he dictado|que trabajo hay|lee la caja|lee el trabajo)$/.test(clean)){
+  voiceSay('✍️ En la caja pone: '+(val('fsText')||'(vacío)'));return 'query-box';
+ }
+ if(/^(esta activada|esta activa).*(redaccion|ia)|^(redaccion inteligente|ia) (activada|activa|encendida)/.test(clean)){
+  var cbq=el('fsAiConsent');voiceSay(cbq&&cbq.checked?'✨ Redacción inteligente activada: redacto con IA de pago, con tu memoria y sin receta.':'Redacción inteligente desactivada: creo en local, sin gastar IA. Di «actívala» para usarla.');return 'query-ai';
+ }
+ if(/^(que recuerdas|que has aprendido|que sabes de mi|mi memoria que dice)/.test(clean))return voiceOpenArea('memoria');
+ if(/^(que tengo hoy|mi dia|resumen del dia|avisos de hoy|que toca hoy)/.test(clean))return voiceClickLabel('Avisos de hoy');
+ if(/^(cobros pendientes|quien me debe|que me deben)/.test(clean))return voiceOpenArea('cobros');
+ if(/^(proximos trabajos|que trabajos tengo|mi agenda de hoy|agenda de hoy)/.test(clean))return voiceClickLabel('Agenda de hoy');
+ /* Ajustes naturales del presupuesto */
+ if(/^(mas barato|bajalo|hazlo mas barato|rebaja|descuento)$/.test(clean)){if(!voiceHasResult())return voiceNeedResult();return voiceAsk('baja 10 %')}
+ if(/^(mas caro|subelo|hazlo mas caro)$/.test(clean)){if(!voiceHasResult())return voiceNeedResult();return voiceAsk('sube 10 %')}
+ if(/^(redondea|redondea el precio|precio redondo)$/.test(clean)){if(!voiceHasResult())return voiceNeedResult();return voiceAsk('precio cerrado')}
+ if(/^(precio cerrado|dejalo cerrado|cierra el precio)$/.test(clean)){if(!voiceHasResult())return voiceNeedResult();return voiceAsk('precio cerrado')}
+ if(/^(sin senal|sin anticipo|todo al terminar|pago al terminar|sin pago por adelantado)$/.test(clean)){if(!voiceHasResult())return voiceNeedResult();return voiceAsk('sin señal')}
+ m=lowNum.match(/^(?:senal|anticipo)(?: de)?\s+(\d+(?:[.,]\d+)?)\s*(%|euros?|€)?$/);if(m){if(!voiceHasResult())return voiceNeedResult();return voiceAsk('señal '+m[1]+(m[2]==='%'?' %':''))}
+ m=lowNum.match(/^iva\s+(\d+(?:[.,]\d+)?)\s*%?$/);if(m){if(!voiceHasResult())return voiceNeedResult();return voiceAsk('IVA '+m[1])}
+ m=lowNum.match(/^validez\s+(\d+)\s*dias?$/);if(m){if(!voiceHasResult())return voiceNeedResult();return voiceAsk('validez '+m[1]+' días')}
+ m=lowNum.match(/^garantia\s+(\d+)\s*anos?$/);if(m){if(!voiceHasResult())return voiceNeedResult();return voiceAsk('añade garantía de '+m[1]+' años')}
+ if(/^(visita previa|anade visita previa|con visita previa)$/.test(clean)){if(!voiceHasResult())return voiceNeedResult();return voiceAsk('añade visita previa')}
+ if(/^(urgente|es urgente|con urgencia|suplemento urgencia)$/.test(clean)){if(!voiceHasResult())return voiceNeedResult();return voiceAsk('añade urgencia')}
+ m=original.match(/^(?:frase|cierre|termina con|acaba con)[: ]\s*(.+)$/i);if(m){if(!voiceHasResult())return voiceNeedResult();return voiceAsk('frase: '+m[1].trim())}
+ if(/^(mas largo|mas detalle|detallalo|explicalo mas)$/.test(clean))return voiceRefine('detail');
+ if(/^(mas simple|simplificalo|mas claro|hazlo claro)$/.test(clean))return voiceRefine('short');
+ /* Datos del cliente sin tocar campos */
+ m=original.match(/^(?:el cliente es|cliente[: ]|para el cliente)\s+(.+)$/i);if(m&&el('client'))return voiceSetField(el('client'),m[1].trim(),false);
+ m=original.match(/^(?:el telefono es|telefono[: ]|movil[: ])\s+([0-9+ ]{6,})$/i);if(m&&el('phone'))return voiceSetField(el('phone'),m[1].trim(),false);
+ m=original.match(/^(?:la direccion es|direccion[: ])\s+(.+)$/i);if(m&&el('address'))return voiceSetField(el('address'),m[1].trim(),false);
+ m=original.match(/^(?:busca|buscar|encuentra)\s+(.+?)(?:\s+en (?:el )?historial)?$/i);
+ if(m&&!/^(boton|opcion)/.test(clean)){var sr=voiceOpenArea('Historial de presupuestos');if(el('search'))voiceSetField(el('search'),m[1].trim(),false);return 'search'}
+ /* Cobro / agenda naturales */
+ m=lowNum.match(/^(?:apunta|anade|crea|pon) (?:un )?cobro (?:de )?(\d+(?:[.,]\d+)?)\s*(?:euros?|€)?(?: de (.+))?$/);
+ if(m){voiceOpenArea('cobros');if(el('payAmount'))el('payAmount').value=m[1].replace(',','.');if(m[2]&&el('payClient'))el('payClient').value=m[2];var ap=el('addPayment');if(ap){voiceReveal(ap);ap.click()}voiceSay('💶 Cobro pendiente apuntado: '+m[1]+' €'+(m[2]?' de '+m[2]:'')+'.');return 'payment-add'}
+ m=original.match(/^(?:apunta|anade|crea|pon) (?:en )?(?:la )?agenda[: ]\s*(.+)$/i);
+ if(m){voiceOpenArea('agenda');if(el('agTitle'))el('agTitle').value=m[1].trim();var aa=el('addAgenda');if(aa){voiceReveal(aa);aa.click()}voiceSay('📅 Apuntado en agenda: '+m[1].trim()+'. Revisa fecha y hora en pantalla.');return 'agenda-add'}
+ /* Áreas de toda la app por nombre natural */
+ var AREAS=[
+  [/historial/,'Historial de presupuestos'],[/clientes guardados|^clientes$/,'Clientes guardados'],
+  [/factura|albaran/,'Factura / albarán simple'],[/inventario|furgoneta/,'Inventario de la furgoneta'],
+  [/proveedores/,'Proveedores'],[/materiales frecuentes|precios materiales|precio de materiales/,'Materiales frecuentes'],
+  [/calculadora/,'Calculadoras eléctricas'],[/garantias/,'Garantías'],[/seguimiento/,'Seguimiento al cliente'],
+  [/asistente/,'Asistente profesional'],[/modo visita/,'Modo visita guiado'],[/modo obra/,'Modo obra'],
+  [/lista de compra/,'Lista de compra'],[/contabilidad/,'Contabilidad'],[/copia de seguridad|backup/,'Copia de seguridad'],
+  [/tarifas|mis precios|precio por hora/,'Tus tarifas'],[/gastos|beneficio/,'Gastos y beneficio mensual'],
+  [/frases de valor/,'Frases de valor'],[/riesgo|urgencia.*evaluacion/,'Evaluación de riesgo y urgencia'],
+  [/boletin|checklist|\bcie\b/,'Lista de revisión boletín / CIE'],[/fotos del trabajo|^fotos$/,'Fotos del trabajo'],
+  [/firma|firmar/,'Aceptación del cliente'],[/fases del trabajo|^fases$/,'Fases del trabajo'],
+  [/datos del presupuesto/,'Datos del presupuesto'],[/vista previa/,'Vista previa y envío'],
+  [/exportacion|^exportar$/,'Exportación'],[/plantillas/,'Plantillas rápidas'],[/accesos rapidos/,'Accesos rápidos'],
+  [/tu negocio|resumen negocio/,'Tu negocio de un vistazo'],[/prioridades/,'Prioridades de hoy'],
+  [/tres niveles|3 niveles/,'Presupuesto en tres niveles'],[/lenguaje tecnico|traducir/,'Lenguaje técnico explicado al cliente'],
+  [/confirmacion del trabajo|cierre completo/,'Confirmación del trabajo'],[/notas de voz/,'Notas de voz transcritas'],
+  [/presupuesto en 60|60 segundos/,'Presupuesto en 60 segundos'],[/plan privacidad|privacidad|soporte/,'Tu plan, privacidad y soporte']
+ ];
+ if(/^(ve|ir|abre|abrir|muestra|ensename|entra|quiero ver|ver)\b/.test(clean)||/^(historial|clientes|factura|inventario|proveedores|calculadoras|garantias|seguimiento|asistente|fotos|firma|fases|plantillas|tarifas)$/.test(clean)){
+  for(var ai=0;ai<AREAS.length;ai++){if(AREAS[ai][0].test(clean))return voiceOpenArea(AREAS[ai][1])}
+ }
+ /* Acciones de toda la app */
+ var ACTIONS=[
+  [/^(guarda|guardar)( el)? presupuesto$/,'Guardar presupuesto'],
+  [/^duplica/,'Duplicar'],[/^(aceptado|marcar aceptado|agenda cobro y factura)/,'Aceptado: agenda + cobro + factura'],
+  [/^(anade|pon|crea).*(a la agenda|en agenda)$/,'Añadir a la agenda'],
+  [/recordatorio de cobro/,'Crear recordatorio de cobro'],[/exporta.*agenda|agenda.*ics/,'Exportar agenda (.ics)'],
+  [/^(crea|haz|genera).*(factura|albaran)/,'Crear factura / albarán'],
+  [/cobro de (esta )?factura/,'Crear cobro de esta factura'],
+  [/copia.*lista de compra/,'Copiar lista de compra'],[/^(lista de compra|que tengo que comprar)/,'Lista de compra'],
+  [/ruta (del dia|completa|de hoy)/,'Ruta completa del día'],[/ruta en maps|abre maps|como llegar/,'Ruta en Maps'],
+  [/mensaje (de )?seguimiento|seguimiento sin presion/,'Seguimiento sin presión'],
+  [/explica.*precio|explicar precio/,'Explicar precio'],[/riesgos del trabajo/,'Riesgos del trabajo'],
+  [/materiales y horas/,'Materiales y horas'],[/resumir visita|resumen de la visita/,'Resumir visita'],
+  [/responder resena|respuesta a resena/,'Responder reseña'],[/planifica.*dia|plan de hoy/,'Planificar mi día'],
+  [/mensaje al cliente/,'Mensaje al cliente'],[/traducir.*cliente|lenguaje cliente/,'Traducir a lenguaje cliente'],
+  [/tres niveles|3 niveles/,'Crear 3 niveles desde el precio actual'],[/mejora.*presupuesto|mejorar presupuesto/,'Mejorar presupuesto'],
+  [/siguiente (mejor )?accion/,'Siguiente mejor acción'],[/contabilidad csv|exporta contabilidad/,'Contabilidad CSV'],
+  [/compartir con equipo|comparte con equipo/,'Compartir con equipo'],[/instala.*app|instalar app/,'Instalar app'],
+  [/precios materiales/,'Precios materiales'],[/completa lo que falta|completar lo que falta/,'Completar lo que falta'],
+  [/recalcula/,'Recalcular índice'],[/presenta.*cliente|presentacion/,'Presentación a pantalla completa'],
+  [/escucha.*resumen|escuchar resumen/,'Escuchar resumen'],[/anade.*fase|nueva fase/,'Añadir fase'],
+  [/cantidades a cero/,'Poner cantidades a cero'],[/suma.*materiales|sumar seleccionados/,'Sumar seleccionados a Materiales'],
+  [/nota tecnica/,'Añadir nota técnica al presupuesto'],[/guarda.*garantia/,'Guardar garantía'],
+  [/guarda.*proveedor/,'Guardar proveedor'],[/anade.*inventario/,'Añadir al inventario'],
+  [/exporta.*copia|copia.*json/,'Exportar copia (.json)'],[/descarga.*txt|presupuesto.*txt/,'Descargar presupuesto .txt'],
+  [/comparte.*presupuesto|compartir presupuesto/,'Compartir presupuesto'],
+  [/guarda.*tarifas/,'Guardar tarifas'],[/guarda.*configuracion/,'Guardar configuración'],
+  [/letra grande/,'Letra grande'],[/contraste/,'Contraste alto'],[/sin animaciones/,'Sin animaciones'],
+  [/ayuda rapida/,'Ayuda rápida'],[/recupera.*borrador/,'Recuperar borrador'],
+  [/analiza.*presupuesto/,'Analizar presupuesto actual'],[/comprueba.*proteccion/,'Comprobar protección'],
+  [/copia para whatsapp/,'Copiar para WhatsApp'],[/convierte.*visita.*presupuesto/,'Convertir visita en presupuesto'],
+  [/guarda.*nota/,'Guardar nota'],[/reinicia.*lista/,'Reiniciar lista'],[/marcar cobrado/,'Marcar cobrado'],
+  [/marcar hecho/,'Marcar hecho'],[/reabrir/,'Reabrir'],[/usar como base/,'Usar como base'],
+  [/importa.*memoria/,'Importar memoria'],[/exporta.*memoria/,'Exportar mi memoria']
+ ];
+ for(var bi=0;bi<ACTIONS.length;bi++){if(ACTIONS[bi][0].test(clean))return voiceClickLabel(ACTIONS[bi][1])}
+ if(/^(anade|sube|pon).*(foto|fotos)|^(foto|fotos)$/.test(clean)){var ph=el('photoInput');if(ph){voiceReveal(ph);try{ph.click()}catch(e){}voiceSay('📷 Selector de fotos abierto. Elige la foto tocando; por voz no puedo elegirla por ti.');return 'photo-open'}}
+ if(/^(borra|quita) (la )?firma$/.test(clean))return voiceClickLabel('Borrar firma');
+ if(/^(llama|llamar)( al cliente)?$/.test(clean))return voiceClickLabel('Llamar al cliente');
+ if(/^(sal|salir) del modo obra$/.test(clean))return voiceClickLabel('Salir del modo obra');
+ if(/^(cierra|sal de) (la )?presentacion$/.test(clean))return voiceClickLabel('Cerrar presentación');
+ return null;
+}
+
 function executeVoiceCommand(raw){
  var original=String(raw||'').trim();if(!original){voiceSay('No te he oído. Con 🗣️ Control por voz dime un comando, por ejemplo «más corto» o «crear PDF». Para dictar el trabajo usa 🎙️ Dictar trabajo.');return 'empty'}
  window.__lastVoiceHeard=original;
  var low=norm(original).replace(/[¿?¡!.,;:]+$/g,'').trim();
  var lowNum=voiceReplaceNumbers(low);
  var cleanLow=voiceNormalizeCommand(low);
+ if(!/^(repite|otra vez|hazlo otra vez|repetir|lo mismo)$/.test(cleanLow)&&!window.__voiceInCompound)window.__voiceLastCmd=cleanLow;
  if(voiceChoices){
   var ord={'1':0,'uno':0,'primero':0,'primera':0,'2':1,'dos':1,'segundo':1,'segunda':1,'3':2,'tres':2,'tercero':2,'tercera':2,'4':3,'cuatro':3,'cuarto':3,'cuarta':3};
   var oi=ord[cleanLow.replace(/^(el|la|opcion) /,'')];
@@ -3632,11 +3761,12 @@ function executeVoiceCommand(raw){
  if(/^(siguiente|siguiente boton|siguiente campo|continua|seguir)$/.test(cleanLow))return voiceFocusStep(1);
  if(/^(anterior|anterior boton|anterior campo|atras campo)$/.test(cleanLow))return voiceFocusStep(-1);
  if(/^(pulsa eso|activa eso|dale a eso|eso|este|esta)$/.test(cleanLow)){var ae=document.activeElement;if(ae&&/BUTTON|A|SUMMARY/.test(ae.tagName)){ae.click();voiceSay('✅ He pulsado «'+voiceLabelFor(ae)+'».');return 'click-focused'}voiceSay('No hay ningún botón señalado. Di «siguiente» para recorrerlos o el nombre del botón.');return 'click-focused-none'}
- if(!/precio|importe/.test(cleanLow)&&(/\b(baj\w*|desliza\w*|desplaza\w*|mueve\w*|desciende\w*)\b/.test(cleanLow)||/^(abajo|final|hasta abajo|hasta el final|ve abajo|ir abajo|abajo del todo)$/.test(cleanLow))&&!/\bsub\w*/.test(cleanLow)){
+ var xc=voiceExtraCommand(cleanLow,original,lowNum);if(xc)return xc;
+ if(!/precio|importe|por ciento|%/.test(cleanLow)&&(/\b(baj\w*|desliza\w*|desplaza\w*|mueve\w*|desciende\w*)\b/.test(cleanLow)||/^(abajo|final|hasta abajo|hasta el final|ve abajo|ir abajo|abajo del todo)$/.test(cleanLow))&&!/\bsub\w*/.test(cleanLow)){
   if(/final|abajo del todo|hasta abajo|del todo/.test(cleanLow)||cleanLow==='abajo')return voiceScroll('bottom');
   return voiceScroll('down',/mucho|rapido/.test(cleanLow)?'mucho':/poco|despacio/.test(cleanLow)?'poco':'');
  }
- if(!/precio|importe/.test(cleanLow)&&(/\bsub\w*/.test(cleanLow)||/^(arriba|principio|hasta arriba|ve arriba|ir arriba|arriba del todo)$/.test(cleanLow)||(/\b(desliza\w*|desplaza\w*|mueve\w*)\b/.test(cleanLow)&&/arriba/.test(cleanLow)))){
+ if(!/precio|importe|por ciento|%/.test(cleanLow)&&(/\bsub\w*/.test(cleanLow)||/^(arriba|principio|hasta arriba|ve arriba|ir arriba|arriba del todo)$/.test(cleanLow)||(/\b(desliza\w*|desplaza\w*|mueve\w*)\b/.test(cleanLow)&&/arriba/.test(cleanLow)))){
   if(/principio|arriba del todo|hasta arriba|del todo/.test(cleanLow)||cleanLow==='arriba'||cleanLow==='ve arriba')return voiceScroll('top');
   return voiceScroll('up',/mucho|rapido/.test(cleanLow)?'mucho':/poco|despacio/.test(cleanLow)?'poco':'');
  }
