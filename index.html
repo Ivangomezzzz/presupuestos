@@ -168,17 +168,26 @@ window.makePdfBlob=function(text,title){
     });
     if(cur)out.push(cur); return out;
   }
-  var raw=clean(text).split('\n'),lines=[];
+  var brand=(window.__epBrandGet?window.__epBrandGet():null)||{};
+  text=window.__epBrandText?window.__epBrandText(text,title):text;
+  var raw=clean(text).split('\n');
+  if(brand.signature&&raw.indexOf('[FIRMA_ELECTRICISTA]')<0){
+    var fi=raw.findIndex(function(x){return /^FIRMADO POR$/i.test(x.trim())});
+    if(fi>=0)raw.splice(fi,0,'[FIRMA_ELECTRICISTA]');else raw.push('[FIRMA_ELECTRICISTA]');
+  }
+  var lines=[];
   raw.forEach(function(line){
     var trimmed=line.trim();
-    var heading=/^(PRESUPUESTO|FACTURA|ALBARAN|ALBARÁN|PROFORMA|Qué incluye:|Qué no incluye:|Resumen económico:|\d+\.\s|TOTAL:)/i.test(trimmed);
+    var heading=/^(PRESUPUESTO|FACTURA|ALBARAN|ALBARÁN|PROFORMA|Qué incluye:|Qué no incluye:|Resumen económico:|FIRMADO POR|ACEPTACIÓN DEL CLIENTE|\d+\.\s|TOTAL:)/i.test(trimmed);
     wrap(line,heading?72:88).forEach(function(part){lines.push({text:part,heading:heading,blank:!part.trim()})});
   });
-  var pages=[],page=[],y=790;
+  var pages=[],page=[],y=brand.logo?738:790,sigPage=-1,sigY=0;
   lines.forEach(function(item){
-    var h=item.blank?10:(item.heading?24:17);
+    var marker=item.text.trim()==='[FIRMA_ELECTRICISTA]';
+    var h=marker?72:(item.blank?10:(item.heading?24:17));
     if(y-h<52){pages.push(page);page=[];y=790}
-    page.push({text:item.text,heading:item.heading,y:y});y-=h;
+    if(marker){sigPage=pages.length;sigY=y}
+    page.push({text:item.text,heading:item.heading,y:y,marker:marker});y-=h;
   });
   if(page.length||!pages.length)pages.push(page);
   function escPdf(str){
@@ -198,6 +207,15 @@ window.makePdfBlob=function(text,title){
   function addObject(body){objects.push(body);return objects.length}
   var catalogId=1,pagesId=2,fontId=3,boldId=4,nextId=5,pageIds=[];
   pages.forEach(function(){pageIds.push(nextId);nextId+=2});
+  function jpegInfo(data,w,h){
+    if(!data||String(data).indexOf('data:image/jpeg;base64,')!==0)return null;
+    try{return{bytes:atob(String(data).split(',')[1]),w:Math.max(1,w||600),h:Math.max(1,h||200)}}catch(e){return null}
+  }
+  var logoImg=jpegInfo(brand.logo,brand.logoW,brand.logoH),sigImg=jpegInfo(brand.signature,brand.sigW,brand.sigH);
+  var logoId=logoImg?nextId++:0,sigId=sigImg?nextId++:0;
+  function imageObject(img){return '<< /Type /XObject /Subtype /Image /Width '+img.w+' /Height '+img.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.bytes.length+' >>\nstream\n'+img.bytes+'\nendstream'}
+  if(logoImg)objects[logoId-1]=imageObject(logoImg);
+  if(sigImg)objects[sigId-1]=imageObject(sigImg);
   objects[catalogId-1]='<< /Type /Catalog /Pages '+pagesId+' 0 R >>';
   objects[pagesId-1]='<< /Type /Pages /Kids ['+pageIds.map(function(id){return id+' 0 R'}).join(' ')+'] /Count '+pages.length+' >>';
   objects[fontId-1]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
@@ -206,12 +224,15 @@ window.makePdfBlob=function(text,title){
     var contentId=pageIds[index]+1;
     var stream='BT\n';
     pageLines.forEach(function(item){
-      if(!item.text)return;
+      if(!item.text||item.marker)return;
       stream+='/'+(item.heading?'F2':'F1')+' '+(item.heading?15:11)+' Tf 1 0 0 1 48 '+item.y+' Tm ('+escPdf(item.text)+') Tj\n';
     });
     stream+='ET\n';
+    if(index===0&&logoImg){var lw=Math.min(120,44*logoImg.w/logoImg.h),lh=lw*logoImg.h/logoImg.w;if(lh>44){lh=44;lw=lh*logoImg.w/logoImg.h}stream+='q '+lw.toFixed(1)+' 0 0 '+lh.toFixed(1)+' '+(547-lw).toFixed(1)+' '+(798-lh).toFixed(1)+' cm /ImLogo Do Q\n'}
+    if(index===sigPage&&sigImg){var sw=Math.min(220,64*sigImg.w/sigImg.h),sh=sw*sigImg.h/sigImg.w;if(sh>64){sh=64;sw=sh*sigImg.w/sigImg.h}stream+='q '+sw.toFixed(1)+' 0 0 '+sh.toFixed(1)+' 48 '+(sigY-sh).toFixed(1)+' cm /ImSig Do Q\n'}
     stream+='BT /F1 8 Tf 1 0 0 1 48 30 Tm (Electricista Pro - Pagina '+(index+1)+' de '+pages.length+') Tj ET\n';
-    objects[pageIds[index]-1]='<< /Type /Page /Parent '+pagesId+' 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 '+fontId+' 0 R /F2 '+boldId+' 0 R >> >> /Contents '+contentId+' 0 R >>';
+    var xobj=(logoImg||sigImg)?' /XObject <<'+(logoImg?' /ImLogo '+logoId+' 0 R':'')+(sigImg?' /ImSig '+sigId+' 0 R':'')+' >>':'';
+    objects[pageIds[index]-1]='<< /Type /Page /Parent '+pagesId+' 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 '+fontId+' 0 R /F2 '+boldId+' 0 R >>'+xobj+' >> /Contents '+contentId+' 0 R >>';
     objects[contentId-1]='<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream';
   });
   var pdf='%PDF-1.4\n',offsets=[0];
@@ -258,7 +279,10 @@ window.showPdfFallback=function(blob,filename,text,title,statusMsg){
   window.__pdfSetStatus=setStatus;
   var doc=document.createElement('div');doc.id='pdfDocumentHere';
   doc.style.cssText='background:#fff;border:1px solid #dbe4ef;border-radius:14px;padding:20px;max-height:52vh;overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:inset 0 0 0 1px #f1f5f9';
+  var brandDoc=(window.__epBrandGet?window.__epBrandGet():null)||{};
+  if(brandDoc.logo){var logoEl=document.createElement('img');logoEl.src=brandDoc.logo;logoEl.alt='Logo';logoEl.style.cssText='display:block;max-width:180px;max-height:64px;object-fit:contain;margin:0 0 14px auto';doc.appendChild(logoEl)}
   String(text||'').split('\n').forEach(function(line){
+    if(brandDoc.signature&&/^FIRMADO POR$/i.test(line.trim())){var sigEl=document.createElement('img');sigEl.src=brandDoc.signature;sigEl.alt='Firma del electricista';sigEl.style.cssText='display:block;max-width:260px;max-height:90px;object-fit:contain;margin:18px 0 2px';doc.appendChild(sigEl)}
     var d=document.createElement('div'),t=line.trim();
     d.textContent=line||'\u00a0';
     if(t&&t===t.toUpperCase()&&t.length<90&&/[A-ZÁÉÍÓÚÑ]/.test(t))d.style.cssText='font-weight:900;font-size:17px;margin:12px 0 6px;color:#0b2a4a';
@@ -312,7 +336,7 @@ window.showPdfFallback=function(blob,filename,text,title,statusMsg){
       var pctx=probe.getContext&&probe.getContext('2d');
       if(!pctx||!pctx.measureText)throw new Error('canvas no disponible');
       var lines=wrapLines(pctx,text,1020),pages=[],page=[];
-      lines.forEach(function(item){if(page.length>=34){pages.push(page);page=[]}page.push(item)});
+      lines.forEach(function(item){if(page.length>=28){pages.push(page);page=[]}page.push(item)});
       if(page.length||!pages.length)pages.push(page);
       pages.forEach(function(pageLines,index){
         var c=document.createElement('canvas');c.width=1240;c.height=1754;
@@ -324,6 +348,13 @@ window.showPdfFallback=function(blob,filename,text,title,statusMsg){
           ctx.font=item.heading?'700 42px system-ui, Arial':'400 34px system-ui, Arial';
           ctx.fillStyle=item.heading?'#0b2a4a':'#102033';ctx.fillText(item.text,110,y);y+=item.heading?62:50;
         });
+        var brandImg=(window.__epBrandGet?window.__epBrandGet():null)||{},pre=window.__epBrandImages||{};
+        if(index===0&&pre.logo&&pre.logo.complete&&pre.logo.naturalWidth){var lw2=Math.min(260,110*pre.logo.naturalWidth/pre.logo.naturalHeight),lh2=lw2*pre.logo.naturalHeight/pre.logo.naturalWidth;if(lh2>110){lh2=110;lw2=lh2*pre.logo.naturalWidth/pre.logo.naturalHeight}try{ctx.drawImage(pre.logo,1130-lw2,42,lw2,lh2)}catch(e){}}
+        if(pre.signature&&pre.signature.complete&&pre.signature.naturalWidth&&pageLines.some(function(x){return /^FIRMADO POR$/i.test(x.text.trim())})){
+          var fy=120;pageLines.forEach(function(item){if(/^FIRMADO POR$/i.test(item.text.trim()))return;fy+=!item.text?28:(item.heading?62:50)});
+          var sw2=Math.min(460,150*pre.signature.naturalWidth/pre.signature.naturalHeight),sh2=sw2*pre.signature.naturalHeight/pre.signature.naturalWidth;if(sh2>150){sh2=150;sw2=sh2*pre.signature.naturalWidth/pre.signature.naturalHeight}
+          try{ctx.drawImage(pre.signature,110,Math.max(180,Math.min(fy-sh2-8,1480)),sw2,sh2)}catch(e){}
+        }
         ctx.font='400 25px system-ui, Arial';ctx.fillStyle='#64748b';
         ctx.fillText('Electricista Pro · Página '+(index+1)+' de '+pages.length,110,1685);
         var img=document.createElement('img');img.alt='Presupuesto, página '+(index+1)+' de '+pages.length;
@@ -390,12 +421,13 @@ window.sharePdfBlob=async function(blob,filename,text,title,fromFallback){
   return window.sharePdfWhatsApp(blob,filename,text,title,fromFallback?window.__pdfSetStatus:null,!!fromFallback);
 };
 window.sharePdfText=function(text,filename,title){
+  text=window.__epBrandText?window.__epBrandText(text,title):text;
   var blob=window.makePdfBlob(text,title);
   return window.sharePdfBlob(blob,filename,text,title,false);
 };
 window.fsWaTap=function(el){
   var result=document.getElementById('fsResult');
-  var text=result?String(result.textContent||'').trim():'';
+  var text=result?String(result.textContent||'').trim():'';text=window.__epBrandText?window.__epBrandText(text,'Presupuesto'):text;
   var status=document.getElementById('fsStatus');
   function say(msg){if(status){status.textContent=msg;status.className='show'}window.appNotify(msg);try{(status||result).scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}
   if(text.length<40||/Cuéntame el trabajo en una frase/.test(text)){
@@ -415,7 +447,7 @@ window.fsWaTap=function(el){
 };
 window.fsPdfTap=function(el){
   var result=document.getElementById('fsResult');
-  var text=result?String(result.textContent||'').trim():'';
+  var text=result?String(result.textContent||'').trim():'';text=window.__epBrandText?window.__epBrandText(text,'Presupuesto'):text;
   var status=document.getElementById('fsStatus');
   function say(msg){if(status){status.textContent=msg;status.className='show'}window.appNotify(msg);try{(status||result).scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}
   if(text.length<40||/Cuéntame el trabajo en una frase/.test(text)){
@@ -582,7 +614,7 @@ body.facundo-simple.facundo-advanced .view.active{display:block!important}
 <section class="panel" id="facundoSimple" aria-label="Crear presupuesto" style="display:block;visibility:visible;opacity:1">
 <span class="tag">ELECTRICISTA PRO</span><h2>Dime el trabajo.<br>Te devuelvo el presupuesto hecho.</h2><p class="sub">Escríbelo o díctalo en una frase. Yo redacto un presupuesto claro que vende el resultado, defiende tu precio y no entrega tu receta. Tú solo revisas y envías.</p>
 <textarea id="fsText" placeholder="Ej.: Para María, cambiar el cuadro, poner 12 focos LED y 6 enchufes en el salón, unas 7 horas y 25 km"></textarea>
-<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear mi presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>🎙️ Dictar trabajo</strong> solo escribe el trabajo y crea el presupuesto. <strong>🗣️ Control por voz</strong> solo obedece órdenes: «más corto», «precio novecientos», «baja», «pon cuadro», «crear PDF», «enviar por WhatsApp»… También pulso cualquier botón y relleno cualquier campo si me dices su nombre tal como se ve. <strong>Mínimo esfuerzo 16-12: una frase, un audio o una foto y te lo dejo listo.</strong></p><div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>
+<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear mi presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>🎙️ Dictar trabajo</strong> solo escribe el trabajo y crea el presupuesto. <strong>🗣️ Control por voz</strong> solo obedece órdenes: «más corto», «precio novecientos», «baja», «pon cuadro», «crear PDF», «enviar por WhatsApp»… También pulso cualquier botón y relleno cualquier campo si me dices su nombre tal como se ve. <strong>Firma automática 16-12: firma una vez y sale sola al final de cada presupuesto.</strong></p><div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>
 <label id="fsAiConsentWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.4;cursor:pointer"><input id="fsAiConsent" type="checkbox" style="width:22px;height:22px;margin-top:1px;flex:0 0 auto"><span><strong>Redacción inteligente</strong><br>Presupuestos con acabado profesional, en tu estilo. Al activarla aceptas que la descripción, un resumen de tu memoria (sin teléfono ni dirección) y, si usas la voz o una foto, tu audio para transcribirlo o la foto para entender el trabajo se envíen a Electricista Pro y OpenAI; ocultamos teléfonos, correos, DNI/NIE e IBAN detectados. Desactivada, todo se crea en tu móvil.</span></label><div id="fsStatus" role="status" aria-live="polite"></div>
 <div id="fsResult" aria-live="polite"></div>
 <div class="fsRefine" id="fsRefine"><button type="button" data-fs="detail" onclick="return fsRefineTap(this)">Más confianza</button><button type="button" data-fs="short" onclick="return fsRefineTap(this)">Más corto</button><button type="button" data-fs="pro" onclick="return fsRefineTap(this)">Más profesional</button><button type="button" data-fs="price" onclick="return fsRefineTap(this)">Cambiar precio</button><button type="button" data-fs="deadline" onclick="return fsRefineTap(this)">Cambiar plazo</button><button type="button" data-fs="add" onclick="return fsRefineTap(this)">Añadir algo</button><button type="button" data-fs="remove" aria-describedby="fsRefineHelp" title="Reduce el alcance para poder bajar el precio" onclick="return fsRefineTap(this)">Quitar una parte del trabajo</button></div><p class="fsRefineHelp" id="fsRefineHelp">¿El cliente quiere pagar menos? Quita una parte del trabajo para reducir el alcance y poder bajar el precio sin regalar el mismo trabajo.</p>
@@ -2729,7 +2761,7 @@ var home=document.getElementById('view-home');if(!home)return;
 var sec=document.getElementById('facundoSimple');var secWasStatic=!!sec;if(!sec){sec=document.createElement('section');sec.className='panel';sec.id='facundoSimple';sec.setAttribute('aria-label','Crear presupuesto');
 sec.innerHTML='<span class="tag">ELECTRICISTA PRO</span><h2>Dime el trabajo.<br>Te devuelvo el presupuesto hecho.</h2><p class="sub">Escríbelo o díctalo en una frase. Yo redacto un presupuesto claro que vende el resultado, defiende tu precio y no entrega tu receta. Tú solo revisas y envías.</p>'
 +'<textarea id="fsText" placeholder="Ej.: Para María, cambiar el cuadro, poner 12 focos LED y 6 enchufes en el salón, unas 7 horas y 25 km"></textarea>'
-+'<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear mi presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>🎙️ Dictar trabajo</strong> solo escribe el trabajo y crea el presupuesto. <strong>🗣️ Control por voz</strong> solo obedece órdenes: «más corto», «precio novecientos», «baja», «pon cuadro», «crear PDF», «enviar por WhatsApp»… También pulso cualquier botón y relleno cualquier campo si me dices su nombre tal como se ve. <strong>Mínimo esfuerzo 16-12: una frase, un audio o una foto y te lo dejo listo.</strong></p>'
++'<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear mi presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>🎙️ Dictar trabajo</strong> solo escribe el trabajo y crea el presupuesto. <strong>🗣️ Control por voz</strong> solo obedece órdenes: «más corto», «precio novecientos», «baja», «pon cuadro», «crear PDF», «enviar por WhatsApp»… También pulso cualquier botón y relleno cualquier campo si me dices su nombre tal como se ve. <strong>Firma automática 16-12: firma una vez y sale sola al final de cada presupuesto.</strong></p>'
 +'<div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>'
 +'<label id="fsAiConsentWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.4;cursor:pointer"><input id="fsAiConsent" type="checkbox" style="width:22px;height:22px;margin-top:1px;flex:0 0 auto"><span><strong>Redacción inteligente</strong><br>Presupuestos con acabado profesional, en tu estilo. Al activarla aceptas que la descripción, un resumen de tu memoria (sin teléfono ni dirección) y, si usas la voz o una foto, tu audio para transcribirlo o la foto para entender el trabajo se envíen a Electricista Pro y OpenAI; ocultamos teléfonos, correos, DNI/NIE e IBAN detectados. Desactivada, todo se crea en tu móvil.</span></label>'
 +'<div id="fsStatus" role="status" aria-live="polite"></div>'
@@ -4089,6 +4121,117 @@ if(typeof origShare==='function'){
 var dueNow=loadF().filter(function(x){return !x.done&&x.due<=Date.now()})[0];
 if(dueNow)setTimeout(function(){status('🔁 Toca seguimiento de '+(dueNow.client||'un cliente')+'. Di «seguimiento» y te lo dejo listo para enviar.')},1200);
 window.__fsPhoto={set:setPhoto,handle:handleFile,refresh:refreshSmart,followUps:loadF};
+})();
+</script>
+
+<script id="epBrandModule">
+(function(){
+'use strict';
+var KEY='ep_brand_v1',brand={name:'',contact:'',signature:'',sigW:900,sigH:300,logo:'',logoW:0,logoH:0};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object')Object.assign(brand,saved)}catch(e){}
+function el(id){return document.getElementById(id)}
+function val(id){var e=el(id);return e?String(e.value||'').trim():''}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(brand))}catch(e){}preload();renderResultBrand();updateSummary()}
+window.__epBrandImages={};
+function preload(){['logo','signature'].forEach(function(k){if(!brand[k]){delete window.__epBrandImages[k];return}var img=new Image();img.src=brand[k];window.__epBrandImages[k]=img})}
+window.__epBrandGet=function(){
+ var b=Object.assign({},brand);
+ if(!b.name)b.name=val('issuerName')||val('v6Name')||'';
+ if(!b.contact)b.contact=val('issuerContact')||'';
+ return b;
+};
+window.__epBrandText=function(text,title){
+ text=String(text||'');
+ if(!text.trim()||/FIRMADO POR/i.test(text))return text;
+ var b=window.__epBrandGet(),isQuote=/presupuesto/i.test(String(title||''))||/^\s*PRESUPUESTO\b/i.test(text);
+ if(!b.name&&!b.signature&&!b.contact&&!isQuote)return text;
+ var out=text.replace(/\s+$/,'')+'\n\nFIRMADO POR';
+ if(b.name)out+='\n'+b.name;
+ if(b.contact)out+='\n'+b.contact;
+ if(isQuote)out+='\n\nACEPTACIÓN DEL CLIENTE\nNombre y apellidos: ______________________________\nFirma: ______________________________    Fecha: ____/____/________\nPara aceptar también puedes responder a este mensaje confirmándolo.';
+ return out;
+};
+/* UI: una sola vez, plegada, sin pasos en el flujo principal */
+var panel=el('facundoSimple'),send=el('fsSend');
+if(!panel||el('epBrand')){preload();return}
+var details=document.createElement('details');details.id='epBrand';
+details.style.cssText='margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:12px 14px;color:#dbeafe';
+details.innerHTML='<summary id="epBrandSummary" style="cursor:pointer;font-weight:800;color:#fff;min-height:44px">✍️ Mi firma y logo · se pone solo</summary>'
++'<p style="font-size:14.5px;line-height:1.45">Hazlo una vez. Tu firma saldrá automáticamente al final de cada presupuesto y PDF, con tu nombre y logo si los pones. Se guarda solo en este móvil.</p>'
++'<label style="display:block;margin:10px 0 5px;font-weight:700;color:#fff" for="epBrandName">Tu nombre o empresa</label>'
++'<input id="epBrandName" autocomplete="organization" placeholder="Ej.: Electricidad García" style="width:100%;box-sizing:border-box;min-height:52px;border:0;border-radius:12px;padding:12px;font-size:16px">'
++'<label style="display:block;margin:10px 0 5px;font-weight:700;color:#fff" for="epBrandContact">Teléfono o correo para el cliente (opcional)</label>'
++'<input id="epBrandContact" autocomplete="tel" placeholder="Ej.: 612 345 678" style="width:100%;box-sizing:border-box;min-height:52px;border:0;border-radius:12px;padding:12px;font-size:16px">'
++'<label style="display:block;margin:12px 0 5px;font-weight:700;color:#fff">Dibuja tu firma con el dedo</label>'
++'<canvas id="epBrandCanvas" width="900" height="300" aria-label="Dibuja tu firma" style="display:block;width:100%;height:150px;background:#fff;border-radius:14px;touch-action:none"></canvas>'
++'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><button type="button" id="epBrandClear" style="min-height:52px;border-radius:13px;font-weight:800">Borrar firma</button><label for="epBrandLogoFile" style="display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:13px;background:#fff;color:#10233f;font-weight:800;cursor:pointer;padding:8px;box-sizing:border-box;text-align:center">Añadir logo (opcional)</label></div>'
++'<input id="epBrandLogoFile" type="file" accept="image/*" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'
++'<div id="epBrandLogoWrap" style="display:none;margin-top:12px;background:#fff;border-radius:14px;padding:12px;text-align:center"><img id="epBrandLogoPreview" alt="Tu logo" style="max-width:220px;max-height:90px;object-fit:contain"><br><button type="button" id="epBrandLogoClear" style="min-height:48px;border-radius:12px;font-weight:800;margin-top:8px">Quitar logo</button></div>'
++'<p id="epBrandStatus" role="status" aria-live="polite" style="font-size:14.5px;line-height:1.45;margin:10px 0 0"></p>';
+if(send&&send.parentNode)send.parentNode.insertBefore(details,send.nextSibling);else panel.appendChild(details);
+var nameInput=el('epBrandName'),contactInput=el('epBrandContact'),canvas=el('epBrandCanvas'),status=el('epBrandStatus');
+nameInput.value=brand.name||val('issuerName')||val('v6Name')||'';
+contactInput.value=brand.contact||val('issuerContact')||'';
+function say(msg){status.textContent=msg}
+function updateSummary(){var sum=el('epBrandSummary');if(sum)sum.textContent=brand.signature?'✍️ Mi firma y logo · guardada, sale sola':'✍️ Mi firma y logo · se pone solo'}
+function syncName(){
+ brand.name=nameInput.value.trim();brand.contact=contactInput.value.trim();
+ var issuer=el('issuerName');if(issuer&&brand.name)issuer.value=brand.name;
+ var issuerContact=el('issuerContact');if(issuerContact&&brand.contact)issuerContact.value=brand.contact;
+ save();
+}
+nameInput.addEventListener('input',syncName);contactInput.addEventListener('input',syncName);
+var ctx=canvas.getContext&&canvas.getContext('2d');
+function blank(){if(!ctx)return;ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#10233f';ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round'}
+function drawSaved(){blank();if(!ctx||!brand.signature)return;var img=new Image();img.onload=function(){try{ctx.drawImage(img,0,0,canvas.width,canvas.height)}catch(e){}};img.src=brand.signature}
+drawSaved();
+var drawing=false,last=null,moved=false;
+function pos(e){var r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/Math.max(1,r.width),y:(e.clientY-r.top)*canvas.height/Math.max(1,r.height)}}
+canvas.addEventListener('pointerdown',function(e){if(!ctx){say('Este navegador no deja dibujar la firma aquí.');return}drawing=true;moved=false;last=pos(e);try{canvas.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault()});
+canvas.addEventListener('pointermove',function(e){if(!drawing||!ctx)return;var p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;moved=true;e.preventDefault()});
+function finish(){if(!drawing)return;drawing=false;if(!moved)return;try{brand.signature=canvas.toDataURL('image/jpeg',0.92);brand.sigW=canvas.width;brand.sigH=canvas.height;save();say('✅ Firma guardada. Saldrá sola al final de cada presupuesto y PDF.')}catch(e){say('No se pudo guardar la firma en este móvil.')}}
+canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
+el('epBrandClear').addEventListener('click',function(){brand.signature='';drawSaved();save();say('Firma borrada. Dibuja otra cuando quieras.')});
+el('epBrandLogoClear').addEventListener('click',function(){brand.logo='';brand.logoW=0;brand.logoH=0;save();say('Logo quitado.')});
+function refreshLogo(){var wrap=el('epBrandLogoWrap'),img=el('epBrandLogoPreview');if(brand.logo){img.src=brand.logo;wrap.style.display='block'}else wrap.style.display='none'}
+var oldSave=save;save=function(){oldSave();refreshLogo()};
+el('epBrandLogoFile').addEventListener('change',function(e){
+ var f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ var reader=new FileReader();
+ reader.onload=function(){var img=new Image();img.onload=function(){
+   try{var scale=Math.min(1,700/Math.max(img.width,img.height)),c=document.createElement('canvas');
+   c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
+   var cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(img,0,0,c.width,c.height);
+   brand.logo=c.toDataURL('image/jpeg',0.9);brand.logoW=c.width;brand.logoH=c.height;save();say('✅ Logo guardado. Saldrá solo en tus presupuestos y PDF.');
+   }catch(err){say('No se pudo guardar ese logo. Prueba con otra imagen.')}
+ };img.onerror=function(){say('No pude leer esa imagen. Prueba con otra.')};img.src=String(reader.result)};
+ reader.onerror=function(){say('No pude leer esa imagen. Prueba con otra.')};
+ reader.readAsDataURL(f);
+});
+/* Bloque visual al final del presupuesto en pantalla */
+var result=el('fsResult'),block=document.createElement('div');block.id='epBrandResult';
+block.style.cssText='display:none;background:#fff;color:#10233f;border-radius:0 0 16px 16px;padding:4px 16px 16px;margin-top:-8px;line-height:1.45';
+if(result&&result.parentNode)result.parentNode.insertBefore(block,result.nextSibling);
+function renderResultBrand(){
+ if(!result||!block)return;
+ var visible=result.style.display!=='none'&&String(result.textContent||'').trim().length>=40&&!/Cuéntame el trabajo/.test(result.textContent);
+ var b=window.__epBrandGet();
+ if(!visible){block.style.display='none';return}
+ block.innerHTML='';
+ if(b.logo){var li=document.createElement('img');li.src=b.logo;li.alt='Logo';li.style.cssText='display:block;max-width:170px;max-height:58px;object-fit:contain;margin:8px 0 8px auto';block.appendChild(li)}
+ if(b.signature){var si=document.createElement('img');si.src=b.signature;si.alt='Firma del electricista';si.style.cssText='display:block;max-width:250px;max-height:84px;object-fit:contain;margin-top:14px';block.appendChild(si)}
+ var t=document.createElement('div');t.style.cssText='border-top:1px solid #dbe4ef;padding-top:10px;margin-top:6px';
+ t.innerHTML='<strong>Firmado por</strong>'+(b.name?'<br>'+b.name.replace(/[<>&"]/g,''):'')+(b.contact?'<br>'+b.contact.replace(/[<>&"]/g,''):'')
+ +'<br><br><strong>Aceptación del cliente</strong><br>Nombre y apellidos: ______________________________<br>Firma: ______________________________&nbsp;&nbsp; Fecha: ____/____/________';
+ block.appendChild(t);block.style.display='block';
+}
+if(window.MutationObserver&&result)new MutationObserver(renderResultBrand).observe(result,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['style']});
+setInterval(renderResultBrand,2500);
+/* Ayuda de voz */
+var help=document.querySelector('#fsVoiceHelp ul');
+if(help){var li=document.createElement('li');li.textContent='«Pulsa mi firma y logo» · tu firma sale sola al final';help.appendChild(li)}
+preload();refreshLogo();updateSummary();renderResultBrand();
+window.__epBrand={get:window.__epBrandGet,set:function(next){Object.assign(brand,next||{});nameInput.value=brand.name||'';contactInput.value=brand.contact||'';drawSaved();save()},open:function(){details.open=true;details.scrollIntoView({behavior:'smooth',block:'center'})}};
 })();
 </script>
 </body></html>
