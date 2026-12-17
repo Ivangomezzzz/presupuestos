@@ -633,63 +633,115 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Ro
 <style id="epGateCss">
 html.epUnlocked #epGate{display:none!important}
 body.epLocked{overflow:hidden!important}
-#epGate{position:fixed;inset:0;z-index:99999;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(1000px 560px at 50% -8%,#16406e 0,#07182e 55%,#04101f 100%);color:#eef4fb;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
-.epGateWrap{max-width:980px;margin:0 auto}
-.epGateTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 2px 6px;flex-wrap:wrap}
-.epGateBrand{font-weight:900;letter-spacing:-.02em;font-size:19px;color:#fff}
-.epGateBrand small{display:block;font-weight:600;font-size:12.5px;color:#b9c9dd;letter-spacing:.04em}
-.epGateBadge{border:1px solid rgba(216,180,90,.6);color:#e8cd82;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.epGateHero{text-align:center;padding:34px 6px 8px}
-.epGateTag{display:inline-block;letter-spacing:.16em;font-size:11px;font-weight:800;color:#07182e;background:linear-gradient(90deg,#e8cd82,#d8b45a);padding:7px 12px;border-radius:999px}
-.epGateHero h1{font-size:clamp(34px,8vw,56px);line-height:1.04;letter-spacing:-.03em;margin:18px auto 12px;max-width:15em;color:#fff}
-.epGateHero p{font-size:18px;line-height:1.55;color:#dbeafe;max-width:36em;margin:0 auto}
-.epGateCtas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0 6px}
-.epGateBtn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;border-radius:16px;font-size:17px;font-weight:850;text-decoration:none;border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.08);cursor:pointer;font-family:inherit}
-.epGateBtnGold{background:linear-gradient(90deg,#e8cd82,#d8b45a);color:#07182e;border:0;box-shadow:0 14px 30px rgba(0,0,0,.35)}
-.epGateSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0}
-.epGateSteps div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px;text-align:left}
-.epGateSteps b{display:block;color:#e8cd82;font-size:15px;margin-bottom:5px}
-.epGateSteps span{color:#dbeafe;font-size:14.5px;line-height:1.45}
-.epGateCard{background:#fffdf7;color:#10233b;border-radius:24px;padding:24px;margin:14px 0;box-shadow:0 30px 70px rgba(0,0,0,.45);position:relative;overflow:hidden;text-align:left}
-.epGateCard .epEx{position:absolute;top:16px;right:-34px;transform:rotate(32deg);background:#d8b45a;color:#07182e;font-weight:900;letter-spacing:.18em;font-size:12px;padding:6px 44px}
-.epGateCard h2{font-size:24px;margin:0 0 4px;letter-spacing:-.02em}
-.epGateCard h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8a6d1f;margin:18px 0 7px}
-.epGateCard p,.epGateCard li{font-size:15.5px;line-height:1.55}
+#epGate{position:fixed;inset:0;z-index:99999;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#050f1d;color:#eef4fb;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif}
+#epGate:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 520px at 82% -10%,rgba(216,180,90,.28),transparent 60%),radial-gradient(1000px 640px at 8% -12%,rgba(28,92,160,.75),transparent 62%),linear-gradient(180deg,#07182e 0,#050f1d 58%,#030a14 100%)}
+.epGateWrap{position:relative;max-width:1120px;margin:0 auto;padding:0 20px calc(34px + env(safe-area-inset-bottom))}
+.epGateTop{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.epGateBrand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.02em;font-size:20px;color:#fff}
+.epGateLogo{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#f0d98c,#c79f3d);color:#07182e;font-size:24px;box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.epGateBrand small{display:block;font-weight:650;font-size:12px;color:#a9bdd2;letter-spacing:.09em;text-transform:uppercase;margin-top:2px}
+.epGateBadge{border:1px solid rgba(216,180,90,.65);color:#ecd28a;border-radius:999px;padding:8px 14px;font-size:11.5px;font-weight:850;letter-spacing:.15em;text-transform:uppercase;background:rgba(216,180,90,.08);white-space:nowrap}
+.epGateHero{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center;padding:52px 0 34px}
+.epGateTag{display:inline-flex;align-items:center;gap:8px;letter-spacing:.16em;font-size:11px;font-weight:850;color:#ecd28a;border:1px solid rgba(216,180,90,.5);background:rgba(216,180,90,.09);padding:8px 12px;border-radius:999px}
+.epGateTag:before{content:"";width:7px;height:7px;border-radius:50%;background:#d8b45a;box-shadow:0 0 0 5px rgba(216,180,90,.16)}
+.epGateHero h1{font-size:clamp(40px,6.4vw,68px);line-height:.99;letter-spacing:-.04em;margin:22px 0 18px;color:#fff;font-weight:900}
+.epGateHero h1 em{font-style:normal;color:#e8cd82}
+.epGateLead{font-size:19px;line-height:1.6;color:#cfdeee;max-width:34em;margin:0}
+.epGateCtas{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+.epGateBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:0 26px;border-radius:16px;font-size:17px;font-weight:850;text-decoration:none;border:1px solid rgba(255,255,255,.32);color:#fff;background:rgba(255,255,255,.07);cursor:pointer;font-family:inherit;transition:transform .15s ease,background .15s ease}
+.epGateBtn:active{transform:scale(.98)}
+.epGateBtnGold{background:linear-gradient(180deg,#f0d98c,#d8b45a);color:#07182e;border:0;box-shadow:0 16px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.75)}
+.epGateNote{color:#93a9c0;font-size:14px;line-height:1.5;margin:0}
+.epGateTrust{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);color:#b9c9dd;font-size:13.5px;font-weight:700}
+.epGateTrust span:before{content:"✓ ";color:#e8cd82;font-weight:900}
+.epPhone{justify-self:center;width:min(360px,100%);background:linear-gradient(165deg,#102f52,#07182e 65%);border:1px solid rgba(216,180,90,.45);border-radius:38px;padding:14px;box-shadow:0 42px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);transform:rotate(1.2deg)}
+.epPhoneIn{background:#f8f4ea;color:#10233b;border-radius:28px;padding:22px 20px;overflow:hidden;position:relative}
+.epPhoneIn:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#d8b45a,#9db8a4,#0b2f57)}
+.epPhoneK{font-size:10.5px;letter-spacing:.16em;font-weight:900;color:#8a6d1f;text-transform:uppercase}
+.epPhoneIn h2{font-size:23px;line-height:1.15;letter-spacing:-.025em;margin:9px 0 6px}
+.epPhoneIn p{font-size:14px;line-height:1.5;color:#52667c;margin:0 0 14px}
+.epPhoneRow{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid #e7ddc8;font-size:14px;line-height:1.4}
+.epPhoneRow b{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#07182e;color:#e8cd82;font-size:13px}
+.epPhonePrice{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding:15px;border-radius:16px;background:#07182e;color:#fff}
+.epPhonePrice span{font-size:12px;color:#b9c9dd}.epPhonePrice strong{font-size:27px;letter-spacing:-.02em}
+.epPhoneSend{margin-top:12px;text-align:center;background:#1faa55;color:#fff;font-weight:850;border-radius:14px;padding:14px;font-size:15px}
+.epSection{padding:30px 0 6px}
+.epSectionHead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:16px;flex-wrap:wrap}
+.epSectionHead h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.03em;margin:0;color:#fff}
+.epSectionHead p{color:#a9bdd2;font-size:15.5px;line-height:1.55;margin:0;max-width:32em}
+.epGateSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.epGateSteps div{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px}
+.epGateSteps i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(216,180,90,.16);color:#e8cd82;font-style:normal;font-weight:900;margin-bottom:13px}
+.epGateSteps b{display:block;color:#fff;font-size:17px;margin-bottom:6px}
+.epGateSteps span{color:#c7d7ea;font-size:14.5px;line-height:1.55}
+.epGateGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.epGateGrid div{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:19px}
+.epGateGrid b{display:block;color:#fff;font-size:16px;margin-bottom:7px}
+.epGateGrid span{color:#b9c9dd;font-size:14px;line-height:1.55}
+.epGateCard{background:linear-gradient(180deg,#fffdf7,#f7f1e2);color:#10233b;border-radius:26px;padding:30px;margin:8px 0;box-shadow:0 34px 80px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.epGateCard:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#d8b45a,#9db8a4,#0b2f57)}
+.epGateCard .epEx{position:absolute;top:22px;right:-36px;transform:rotate(32deg);background:#d8b45a;color:#07182e;font-weight:900;letter-spacing:.18em;font-size:12px;padding:7px 46px}
+.epGateCard h2{font-size:26px;margin:4px 0 6px;letter-spacing:-.025em;max-width:22em}
+.epGateCard h3{font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;color:#8a6d1f;margin:20px 0 8px}
+.epGateCard p,.epGateCard li{font-size:15.5px;line-height:1.6}
 .epGateCard ul{margin:0;padding-left:20px}
-.epGatePrice{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid #eadfc2;margin-top:18px;padding-top:14px;flex-wrap:wrap}
-.epGatePrice strong{font-size:30px;letter-spacing:-.02em}
-.epGatePrice span{color:#617387;font-size:13.5px}
-.epGateGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
-.epGateGrid div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px;text-align:left}
-.epGateGrid b{display:block;color:#fff;font-size:16px;margin-bottom:5px}
-.epGateGrid span{color:#c7d7ea;font-size:14.5px;line-height:1.45}
-.epGateAccess{background:rgba(255,255,255,.07);border:1px solid rgba(216,180,90,.45);border-radius:24px;padding:24px;margin:22px 0;text-align:center}
-.epGateAccess h2{color:#fff;font-size:26px;margin:0 0 8px;letter-spacing:-.02em}
-.epGateAccess p{color:#dbeafe;font-size:16px;line-height:1.55;max-width:34em;margin:0 auto}
-.epGateCode{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.epGateCode input{min-height:56px;border-radius:16px;border:2px solid rgba(216,180,90,.55);background:#fffdf7;color:#10233b;font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:0 18px;width:min(320px,100%);text-align:center;font-family:inherit}
-.epGateErr{display:none;margin-top:12px;color:#ffb4ab;font-weight:750;font-size:15px}
+.epGateCols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.epGatePrice{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid #e3d5b4;margin-top:22px;padding-top:16px;flex-wrap:wrap}
+.epGatePrice strong{font-size:34px;letter-spacing:-.03em}
+.epGatePrice span{color:#617387;font-size:13.5px;font-weight:700}
+.epGateAccess{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:linear-gradient(150deg,rgba(216,180,90,.16),rgba(255,255,255,.06));border:1px solid rgba(216,180,90,.5);border-radius:28px;padding:32px;margin:30px 0 8px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.epGateAccess h2{color:#fff;font-size:clamp(27px,4vw,36px);margin:0 0 10px;letter-spacing:-.03em}
+.epGateAccess p{color:#cfdeee;font-size:16px;line-height:1.6;margin:0}
+.epGateAccess .epGateCtas{margin:20px 0 0}
+.epGateCodeBox{background:rgba(3,10,20,.55);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:22px}
+.epGateCodeBox label{display:block;font-size:12px;letter-spacing:.15em;font-weight:900;color:#e8cd82;text-transform:uppercase;margin-bottom:12px}
+.epGateCode{display:flex;gap:10px;flex-wrap:wrap}
+.epGateCode input{flex:1;min-width:0;min-height:60px;border-radius:16px;border:2px solid rgba(216,180,90,.6);background:#fffdf7;color:#10233b;font-size:20px;font-weight:800;letter-spacing:.18em;padding:0 16px;text-align:center;font-family:inherit}
+.epGateCode input:focus{outline:3px solid rgba(216,180,90,.4);border-color:#d8b45a}
+.epGateErr{display:none;margin:13px 0 0;color:#ffb4ab;font-weight:750;font-size:15px;line-height:1.45}
 .epGateErr.show{display:block}
-.epGateFoot{text-align:center;color:#8fa6bd;font-size:13px;line-height:1.6;padding:8px 0 4px}
+.epGateOk{display:none;margin:13px 0 0;color:#9fe8b4;font-weight:800;font-size:15px}
+.epGateOk.show{display:block}
+.epGateFoot{text-align:center;color:#8299b1;font-size:13px;line-height:1.7;padding:22px 0 4px}
 .epGateFoot a{color:#e8cd82;font-weight:800;text-decoration:none}
-@media(max-width:640px){.epGateSteps{grid-template-columns:1fr}.epGateHero{padding-top:22px}.epGateCard{padding:20px}}
+@media(max-width:860px){.epGateHero{grid-template-columns:1fr;padding-top:36px}.epGateGrid{grid-template-columns:1fr 1fr}.epGateAccess{grid-template-columns:1fr}}
+@media(max-width:640px){.epGateWrap{padding-left:16px;padding-right:16px}.epGateSteps,.epGateCols{grid-template-columns:1fr}.epGateCard{padding:24px 20px}.epGateAccess{padding:24px 20px}.epGateCtas .epGateBtn{flex:1}.epGateBadge{display:none}.epPhone{transform:none}}
 </style>
 </head><body class="facundo-simple" data-current-view="home">
 <div id="epGate" role="dialog" aria-modal="true" aria-label="Electricista Pro, acceso profesional">
 <div class="epGateWrap">
-<div class="epGateTop"><div class="epGateBrand">⚡ Electricista Pro<small>de Iván Web Studio</small></div><span class="epGateBadge">Acceso profesional</span></div>
+<header class="epGateTop"><div class="epGateBrand"><span class="epGateLogo" aria-hidden="true">⚡</span><span>Electricista Pro<small>De Iván Web Studio</small></span></div><span class="epGateBadge">Acceso profesional</span></header>
 <section class="epGateHero">
+<div>
 <span class="epGateTag">PRESUPUESTOS INTELIGENTES PARA ELECTRICISTAS</span>
-<h1>Tu próximo presupuesto, hecho en minutos.</h1>
-<p>Dicta, escribe o manda una foto del trabajo. Electricista Pro te devuelve un presupuesto profesional, detallado por fases, con lo que incluye y lo que no, y el precio claro al final.</p>
+<h1>Tu trabajo, bien explicado. <em>Tu precio, defendido.</em></h1>
+<p class="epGateLead">Dicta, escribe o manda una foto del trabajo. En minutos tienes un presupuesto profesional, detallado por fases, con lo que incluye y lo que no, y el precio claro al final. Sin rellenar casillas.</p>
 <div class="epGateCtas"><a class="epGateBtn epGateBtnGold" href="https://wa.me/34622185319?text=Hola%2C%20quiero%20acceso%20a%20Electricista%20Pro" target="_blank" rel="noopener noreferrer">Solicitar acceso</a><a class="epGateBtn" href="#epAcceso">Ya tengo acceso</a></div>
+<p class="epGateNote">Acceso personal para electricistas. Sin instalación: funciona en tu móvil.</p>
+<div class="epGateTrust"><span>Dictado y foto</span><span>PDF por WhatsApp</span><span>Firma del cliente</span><span>Memoria que aprende</span></div>
+</div>
+<div class="epPhone" aria-label="Ejemplo de presupuesto en el móvil"><div class="epPhoneIn">
+<span class="epPhoneK">Presupuesto · Ejemplo</span>
+<h2>Renovación del cuadro eléctrico y alumbrado</h2>
+<p>Así de claro le llega a tu cliente: alcance, fases y precio, sin sorpresas.</p>
+<div class="epPhoneRow"><b>1</b><span><strong>Revisión</strong> de la instalación y preparación del trabajo.</span></div>
+<div class="epPhoneRow"><b>2</b><span><strong>Sustitución del cuadro</strong> y puesta al día de protecciones.</span></div>
+<div class="epPhoneRow"><b>3</b><span><strong>Alumbrado y comprobación</strong> final con el cliente.</span></div>
+<div class="epPhonePrice"><span>Precio cerrado<br>IVA incluido</span><strong>685 €</strong></div>
+<div class="epPhoneSend">Enviar PDF por WhatsApp</div>
+</div></div>
+</section>
+<section class="epSection" aria-label="Cómo funciona">
+<div class="epSectionHead"><h2>Mínimo esfuerzo.<br>Máximo beneficio.</h2><p>Hecha para electricistas que están en la obra, no en una oficina. Tú describes el trabajo como se lo contarías a un compañero; la app hace el resto.</p></div>
 <div class="epGateSteps">
-<div><b>1 · Describe</b><span>Una frase, un audio o una foto del trabajo. Sin rellenar casillas.</span></div>
-<div><b>2 · Revisa</b><span>Alcance, fases y precio claros. Ajusta lo que quieras en segundos.</span></div>
-<div><b>3 · Envía</b><span>PDF profesional por WhatsApp, con tu firma y la aceptación del cliente.</span></div>
+<div><i>1</i><b>Describe</b><span>Una frase, un audio o una foto del trabajo. Nada de formularios eternos.</span></div>
+<div><i>2</i><b>Revisa</b><span>Alcance, fases y precio claros. Ajusta precio, plazo o texto en segundos.</span></div>
+<div><i>3</i><b>Envía y firma</b><span>PDF profesional por WhatsApp, con tu firma y la aceptación del cliente desde su móvil.</span></div>
 </div>
 </section>
-<section class="epGateCard" aria-label="Ejemplo de presupuesto">
+<section class="epSection" aria-label="Ejemplo de presupuesto">
+<div class="epSectionHead"><h2>Lo que recibe tu cliente</h2><p>Un documento serio, de empresa grande, que explica el valor de tu trabajo antes de enseñar el precio.</p></div>
+<div class="epGateCard">
 <span class="epEx">EJEMPLO</span>
 <h2>Renovación del cuadro eléctrico y alumbrado del salón</h2>
 <p>Presupuesto de ejemplo con datos ficticios, para que veas cómo queda el documento que recibe tu cliente.</p>
@@ -697,30 +749,40 @@ body.epLocked{overflow:hidden!important}
 <ul><li><strong>Fase 1.</strong> Revisión de la instalación actual y preparación del trabajo.</li>
 <li><strong>Fase 2.</strong> Sustitución del cuadro y puesta al día de las protecciones.</li>
 <li><strong>Fase 3.</strong> Instalación del alumbrado y comprobación final con el cliente.</li></ul>
-<h3>Qué incluye</h3>
-<ul><li>Trabajo completo y terminado, listo para usar.</li><li>Comprobación de seguridad y entrega explicada.</li><li>Garantía del trabajo realizado.</li></ul>
-<h3>Qué no incluye</h3>
-<ul><li>Reformas de albañilería ni trabajos no descritos en este presupuesto.</li><li>Cualquier ampliación se presupuesta aparte, antes de hacerla.</li></ul>
+<div class="epGateCols"><div><h3>Qué incluye</h3>
+<ul><li>Trabajo completo y terminado, listo para usar.</li><li>Comprobación de seguridad y entrega explicada.</li><li>Garantía del trabajo realizado.</li></ul></div>
+<div><h3>Qué no incluye</h3>
+<ul><li>Reformas de albañilería ni trabajos no descritos en este presupuesto.</li><li>Cualquier ampliación se presupuesta aparte, antes de hacerla.</li></ul></div></div>
 <div class="epGatePrice"><span>Precio cerrado, IVA incluido</span><strong>685 €</strong></div>
+</div>
 </section>
-<section class="epGateGrid" aria-label="Funciones">
+<section class="epSection" aria-label="Funciones">
+<div class="epSectionHead"><h2>Todo tu negocio, en el móvil</h2><p>Lo esencial a la vista. El resto, por voz o buscándolo, sin llenar la pantalla de botones.</p></div>
+<div class="epGateGrid">
 <div><b>🎙️ Dictado y voz</b><span>Di el trabajo y se crea solo. Controla la app por voz, sin tocar casi nada.</span></div>
 <div><b>📷 Foto del trabajo</b><span>Sube hasta 3 fotos y la app entiende el trabajo a partir de ellas.</span></div>
-<div><b>✨ Redacción inteligente</b><span>Acabado profesional en tu estilo, con tu memoria de precios y condiciones.</span></div>
+<div><b>✨ Redacción inteligente</b><span>Acabado profesional en tu estilo, con tus precios y condiciones.</span></div>
 <div><b>🧠 Memoria que aprende</b><span>Recuerda tus clientes, tarifas y forma de trabajar en tu móvil.</span></div>
 <div><b>✍️ Firmas</b><span>Tu firma profesional en cada presupuesto y firma del cliente desde su móvil.</span></div>
 <div><b>🧾 PDF por WhatsApp</b><span>Documento profesional listo para enviar, sin copiar y pegar textos.</span></div>
 <div><b>📅 Agenda y cobros</b><span>Trabajos, recordatorios y dinero pendiente, sin salir de la app.</span></div>
 <div><b>🧰 Herramientas</b><span>Clientes, factura, materiales y calculadoras cuando los necesitas.</span></div>
+</div>
 </section>
 <section class="epGateAccess" id="epAcceso">
+<div>
 <h2>Acceso profesional</h2>
-<p>Electricista Pro es una herramienta profesional de acceso personal. Si eres electricista y quieres usarla, escríbenos y te contamos cómo entrar. Si ya tienes tu código de acceso, introdúcelo aquí.</p>
+<p>Electricista Pro es una herramienta profesional de acceso personal. Si eres electricista y quieres usarla, escríbenos y te contamos cómo entrar.</p>
 <div class="epGateCtas"><a class="epGateBtn epGateBtnGold" href="https://wa.me/34622185319?text=Hola%2C%20quiero%20acceso%20a%20Electricista%20Pro" target="_blank" rel="noopener noreferrer">Solicitar acceso por WhatsApp</a><a class="epGateBtn" href="https://www.instagram.com/ivanwebstudio.es/" target="_blank" rel="noopener noreferrer">Instagram @ivanwebstudio.es</a></div>
-<form class="epGateCode" id="epCodeForm"><input id="epCode" type="text" inputmode="numeric" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TU CÓDIGO DE ACCESO" aria-label="Código de acceso"><button class="epGateBtn epGateBtnGold" type="submit">Entrar</button></form>
+</div>
+<div class="epGateCodeBox">
+<label for="epCode">Ya tengo acceso</label>
+<form class="epGateCode" id="epCodeForm"><input id="epCode" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="TU CÓDIGO" aria-label="Código de acceso"><button class="epGateBtn epGateBtnGold" type="submit">Entrar</button></form>
+<p class="epGateOk" id="epCodeOk" role="status">Código correcto. Entrando…</p>
 <p class="epGateErr" id="epCodeErr" role="alert"></p>
+</div>
 </section>
-<p class="epGateFoot"><strong>Acceso profesional actualizado 17-12</strong> · Electricista Pro, de Iván Web Studio · <a href="https://www.instagram.com/ivanwebstudio.es/" target="_blank" rel="noopener noreferrer">Instagram @ivanwebstudio.es</a><br>© 2026 Iván Web Studio · Electricista Pro. Todos los derechos reservados.</p>
+<footer class="epGateFoot"><strong>Portada profesional 17-12</strong> · Electricista Pro, de Iván Web Studio · <a href="https://www.instagram.com/ivanwebstudio.es/" target="_blank" rel="noopener noreferrer">Instagram @ivanwebstudio.es</a><br>© 2026 Iván Web Studio · Electricista Pro. Todos los derechos reservados.</footer>
 </div>
 </div>
 <script id="epGateScript">
@@ -747,8 +809,12 @@ function sha(text){
  });
 }
 function verify(code){
- var clean=String(code||"").trim().toUpperCase().replace(/\s+/g,"");
- return sha("electricista-pro-acceso-v1:"+clean).then(function(h){return h===HASH});
+ var clean=String(code||"").trim().toUpperCase().replace(/[\s-]+/g,"");
+ var text="electricista-pro-acceso-v1:"+clean;
+ return sha(text).then(function(h){return h===HASH}).catch(function(){
+  var h=2166136261;for(var i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
+  return h===0xde86ea15;
+ });
 }
 window.__epGate={unlock:unlock,verify:verify};
 // El cliente que firma desde su móvil entra directo a su presupuesto.
@@ -769,11 +835,12 @@ document.addEventListener("DOMContentLoaded",function(){
  form.addEventListener("submit",function(ev){
   ev.preventDefault();
   err.className="epGateErr";err.textContent="";
+  var okEl=document.getElementById("epCodeOk");if(okEl)okEl.className="epGateOk";
   verify(input.value).then(function(ok){
-   if(ok){unlock(true);var w=document.querySelector(".wrap");if(w){w.removeAttribute("aria-hidden");try{w.inert=false}catch(e){}}window.scrollTo(0,0)}
+   if(ok){if(okEl)okEl.className="epGateOk show";unlock(true);var w=document.querySelector(".wrap");if(w){w.removeAttribute("aria-hidden");try{w.inert=false}catch(e){}}window.scrollTo(0,0)}
    else{err.textContent="Ese código no es válido. Revisa el código o solicita acceso.";err.className="epGateErr show";input.select()}
   }).catch(function(){
-   err.textContent="Este navegador no puede comprobar el código. Ábrelo en Safari o Chrome actualizado.";
+   err.textContent="No se ha podido comprobar el código. Recarga la página e inténtalo otra vez.";
    err.className="epGateErr show";
   });
  });
@@ -795,7 +862,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="panel" id="facundoSimple" aria-label="Crear presupuesto" style="display:block;visibility:visible;opacity:1">
 <span class="tag">ELECTRICISTA PRO · PRESUPUESTOS INTELIGENTES</span><h2>Tu próximo presupuesto,<br>hecho en segundos.</h2><p class="sub">Describe el trabajo con una frase, un audio o una foto. Recibes un presupuesto profesional, detallado por fases y listo para enviar, sin entregar tu receta.</p><div class="epSteps" aria-label="Cómo funciona"><span><b>1 · Describe</b>Frase, audio o foto.</span><span><b>2 · Revisa</b>Precio y alcance claros.</span><span><b>3 · Envía</b>PDF por WhatsApp y firma.</span></div>
 <textarea id="fsText" placeholder="Ej.: Para María, cambiar el cuadro, poner 12 focos LED y 6 enchufes en el salón, unas 7 horas y 25 km"></textarea>
-<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>Acceso profesional actualizado 17-12</strong> · Dicta el trabajo o controla toda la app por voz, sin tocar casi nada.</p><div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Foto» · «Cámara» · «Galería» · «Otra foto» · «Quita la foto» · «Crea con la foto»</li><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>
+<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>Portada profesional 17-12</strong> · Dicta el trabajo o controla toda la app por voz, sin tocar casi nada.</p><div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Foto» · «Cámara» · «Galería» · «Otra foto» · «Quita la foto» · «Crea con la foto»</li><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>
 <label id="fsAiConsentWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.4;cursor:pointer"><input id="fsAiConsent" type="checkbox" style="width:22px;height:22px;margin-top:1px;flex:0 0 auto"><span><strong>Redacción inteligente</strong><br>Acabado profesional en tu estilo. Al activarla, la descripción, un resumen de tu memoria (sin teléfono ni dirección) y tu audio o foto si los usas se envían a Electricista Pro y OpenAI, ocultando datos sensibles detectados. Desactivada, todo queda en tu móvil.</span></label><div id="fsStatus" role="status" aria-live="polite"></div>
 <div id="fsResult" aria-live="polite"></div>
 <div class="fsRefine" id="fsRefine"><button type="button" data-fs="detail" onclick="return fsRefineTap(this)">Más confianza</button><button type="button" data-fs="short" onclick="return fsRefineTap(this)">Más corto</button><button type="button" data-fs="pro" onclick="return fsRefineTap(this)">Más profesional</button><button type="button" data-fs="price" onclick="return fsRefineTap(this)">Cambiar precio</button><button type="button" data-fs="deadline" onclick="return fsRefineTap(this)">Cambiar plazo</button><button type="button" data-fs="add" onclick="return fsRefineTap(this)">Añadir algo</button><button type="button" data-fs="remove" aria-describedby="fsRefineHelp" title="Reduce el alcance para poder bajar el precio" onclick="return fsRefineTap(this)">Quitar una parte del trabajo</button></div><p class="fsRefineHelp" id="fsRefineHelp">Para bajar el precio, reduce antes el alcance.</p>
@@ -2941,7 +3008,7 @@ var home=document.getElementById('view-home');if(!home)return;
 var sec=document.getElementById('facundoSimple');var secWasStatic=!!sec;if(!sec){sec=document.createElement('section');sec.className='panel';sec.id='facundoSimple';sec.setAttribute('aria-label','Crear presupuesto');
 sec.innerHTML='<span class="tag">ELECTRICISTA PRO · PRESUPUESTOS INTELIGENTES</span><h2>Tu próximo presupuesto,<br>hecho en segundos.</h2><p class="sub">Describe el trabajo con una frase, un audio o una foto. Recibes un presupuesto profesional, detallado por fases y listo para enviar, sin entregar tu receta.</p><div class="epSteps" aria-label="Cómo funciona"><span><b>1 · Describe</b>Frase, audio o foto.</span><span><b>2 · Revisa</b>Precio y alcance claros.</span><span><b>3 · Envía</b>PDF por WhatsApp y firma.</span></div>'
 +'<textarea id="fsText" placeholder="Ej.: Para María, cambiar el cuadro, poner 12 focos LED y 6 enchufes en el salón, unas 7 horas y 25 km"></textarea>'
-+'<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>Acceso profesional actualizado 17-12</strong> · Dicta el trabajo o controla toda la app por voz, sin tocar casi nada.</p>'
++'<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>Portada profesional 17-12</strong> · Dicta el trabajo o controla toda la app por voz, sin tocar casi nada.</p>'
 +'<div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Foto» · «Cámara» · «Galería» · «Otra foto» · «Quita la foto» · «Crea con la foto»</li><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>'
 +'<label id="fsAiConsentWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.4;cursor:pointer"><input id="fsAiConsent" type="checkbox" style="width:22px;height:22px;margin-top:1px;flex:0 0 auto"><span><strong>Redacción inteligente</strong><br>Acabado profesional en tu estilo. Al activarla, la descripción, un resumen de tu memoria (sin teléfono ni dirección) y tu audio o foto si los usas se envían a Electricista Pro y OpenAI, ocultando datos sensibles detectados. Desactivada, todo queda en tu móvil.</span></label>'
 +'<div id="fsStatus" role="status" aria-live="polite"></div>'
