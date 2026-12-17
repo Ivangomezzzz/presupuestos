@@ -707,6 +707,23 @@ body.epLocked{overflow:hidden!important}
 .epGateOk.show{display:block}
 .epGateFoot{text-align:center;color:#8299b1;font-size:13px;line-height:1.7;padding:22px 0 4px}
 .epGateFoot a{color:#e8cd82;font-weight:800;text-decoration:none}
+.epPrice{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin-top:14px}
+.epPlan{background:linear-gradient(160deg,#fffdf7,#f7f1e2);color:#10233b;border:1px solid rgba(216,180,90,.75);border-radius:26px;padding:30px;box-shadow:0 34px 80px rgba(0,0,0,.42);position:relative;overflow:hidden}
+.epPlan:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#d8b45a,#9db8a4,#0b2f57)}
+.epPlanK{font-size:11.5px;letter-spacing:.16em;font-weight:900;color:#8a6d1f;text-transform:uppercase}
+.epPlan h3{font-size:25px;letter-spacing:-.025em;margin:9px 0 4px}
+.epPlanAmount{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:16px 0 2px}.epPlanAmount strong{font-size:54px;letter-spacing:-.05em;line-height:1}.epPlanAmount span{font-weight:800;color:#52667c}
+.epPlanTotal{font-size:15.5px;color:#52667c;margin:0 0 16px}.epPlanTotal b{color:#10233b}
+.epPlan ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px;font-size:15.5px;line-height:1.45}.epPlan li:before{content:"✓ ";color:#8a6d1f;font-weight:950}
+.epPlan .epGateBtn{width:100%;box-sizing:border-box}
+.epPlanFine{font-size:13px;line-height:1.55;color:#617387;margin:14px 0 0;text-align:center}
+.epAccessRules{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.15);border-radius:26px;padding:30px}
+.epAccessRules h3{color:#fff;font-size:25px;letter-spacing:-.025em;margin:8px 0 14px}
+.epAccessRules ul{list-style:none;padding:0;margin:0;display:grid;gap:13px;color:#c7d7ea;font-size:15.5px;line-height:1.55}
+.epAccessRules li{padding-left:28px;position:relative}.epAccessRules li:before{content:"🔒";position:absolute;left:0}
+.epAccessRules b{color:#fff}
+.epGateCodeNote{color:#93a9c0;font-size:13.5px;line-height:1.55;margin:13px 0 0}
+@media(max-width:860px){.epPrice{grid-template-columns:1fr}}
 @media(max-width:860px){.epGateHero{grid-template-columns:1fr;padding-top:36px}.epGateGrid{grid-template-columns:1fr 1fr}.epGateAccess{grid-template-columns:1fr}}
 @media(max-width:640px){.epGateWrap{padding-left:16px;padding-right:16px}.epGateSteps,.epGateCols{grid-template-columns:1fr}.epGateCard{padding:24px 20px}.epGateAccess{padding:24px 20px}.epGateCtas .epGateBtn{flex:1}.epGateBadge{display:none}.epPhone{transform:none}}
 </style>
@@ -719,8 +736,8 @@ body.epLocked{overflow:hidden!important}
 <span class="epGateTag">PRESUPUESTOS INTELIGENTES PARA ELECTRICISTAS</span>
 <h1>Tu trabajo, bien explicado. <em>Tu precio, defendido.</em></h1>
 <p class="epGateLead">Dicta, escribe o manda una foto del trabajo. En minutos tienes un presupuesto profesional, detallado por fases, con lo que incluye y lo que no, y el precio claro al final. Sin rellenar casillas.</p>
-<div class="epGateCtas"><a class="epGateBtn epGateBtnGold" href="https://wa.me/34622185319?text=Hola%2C%20quiero%20acceso%20a%20Electricista%20Pro" target="_blank" rel="noopener noreferrer">Solicitar acceso</a><a class="epGateBtn" href="#epAcceso">Ya tengo acceso</a></div>
-<p class="epGateNote">Acceso personal para electricistas. Sin instalación: funciona en tu móvil.</p>
+<div class="epGateCtas"><a class="epGateBtn epGateBtnGold" href="#epPrecio">Ver plan y precio</a><a class="epGateBtn" href="#epAcceso">Ya tengo mi código</a></div>
+<p class="epGateNote"><strong>Plan Profesional fundador: 9,99 €/mes + IVA</strong> (12,09 €/mes en total). Acceso personal, sin instalación: funciona en tu móvil.</p>
 <div class="epGateTrust"><span>Dictado y foto</span><span>PDF por WhatsApp</span><span>Firma del cliente</span><span>Memoria que aprende</span></div>
 </div>
 <div class="epPhone" aria-label="Ejemplo de presupuesto en el móvil"><div class="epPhoneIn">
@@ -772,32 +789,65 @@ body.epLocked{overflow:hidden!important}
 <div><b>🧰 Herramientas</b><span>Clientes, factura, materiales y calculadoras cuando los necesitas.</span></div>
 </div>
 </section>
+<section class="epSection" id="epPrecio" aria-label="Precio y acceso personal">
+<div class="epSectionHead"><h2>Precio claro.<br>Acceso personal.</h2><p>Un solo plan, sin permanencia y sin sorpresas. Cada electricista entra con su propio código: si un código se comparte, se cancela ese código y los demás siguen igual.</p></div>
+<div class="epPrice">
+<div class="epPlan">
+<span class="epPlanK">Plan Profesional · Precio fundador</span>
+<h3>Todo Electricista Pro</h3>
+<div class="epPlanAmount"><strong>9,99 €</strong><span>/mes + IVA</span></div>
+<p class="epPlanTotal"><b>12,09 €/mes en total.</b> Precio normal previsto: 14,99 €/mes + IVA (18,14 €/mes en total).</p>
+<ul>
+<li>Presupuestos por dictado, texto y foto</li>
+<li>Redacción inteligente y memoria que aprende de ti</li>
+<li>PDF profesional por WhatsApp y firmas</li>
+<li>Agenda, clientes, cobros y herramientas</li>
+<li>Sin permanencia: cancela cuando quieras</li>
+</ul>
+<a class="epGateBtn epGateBtnGold" href="https://wa.me/34622185319?text=Hola%2C%20quiero%20el%20Plan%20Profesional%20de%20Electricista%20Pro%20(9%2C99%20%E2%82%AC%2Fmes%20%2B%20IVA)" target="_blank" rel="noopener noreferrer">Solicitar mi acceso</a>
+<p class="epPlanFine">La contratación y el cobro automático aún no están activados: ahora el acceso se concede por invitación personal y no se te cobra nada en esta página.</p>
+</div>
+<div class="epAccessRules">
+<span class="epPlanK">Anti-compartir</span>
+<h3>Un código para cada electricista</h3>
+<ul>
+<li><b>Personal e intransferible.</b> Tu código lleva tu nombre; no es una clave común para todo el mundo.</li>
+<li><b>Revocable al momento.</b> Si se comparte, cancelamos solo ese código, sin afectar a ningún otro cliente.</li>
+<li><b>Revalidación cada 30 días.</b> El móvil vuelve a pedir el código para confirmar que el acceso sigue activo.</li>
+<li><b>Intentos limitados.</b> Tras varios fallos, la entrada se bloquea temporalmente.</li>
+<li><b>Sin código no se usa.</b> Puedes ver la presentación y el ejemplo, pero no crear presupuestos propios.</li>
+</ul>
+</div>
+</div>
+</section>
 <section class="epGateAccess" id="epAcceso">
 <div>
-<h2>Acceso profesional</h2>
-<p>Electricista Pro es una herramienta profesional de acceso personal. Si eres electricista y quieres usarla, escríbenos y te contamos cómo entrar.</p>
+<h2>Tu acceso personal</h2>
+<p>Si ya tienes tu código, entra aquí. Si todavía no, solicita tu acceso y te daremos un código único a tu nombre. No compartas tu código: si se detecta compartido, ese acceso se cancela.</p>
 <div class="epGateCtas"><a class="epGateBtn epGateBtnGold" href="https://wa.me/34622185319?text=Hola%2C%20quiero%20acceso%20a%20Electricista%20Pro" target="_blank" rel="noopener noreferrer">Solicitar acceso por WhatsApp</a><a class="epGateBtn" href="https://www.instagram.com/ivanwebstudio.es/" target="_blank" rel="noopener noreferrer">Instagram @ivanwebstudio.es</a></div>
 </div>
 <div class="epGateCodeBox">
-<label for="epCode">Ya tengo acceso</label>
-<form class="epGateCode" id="epCodeForm"><input id="epCode" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="TU CÓDIGO" aria-label="Código de acceso"><button class="epGateBtn epGateBtnGold" type="submit">Entrar</button></form>
+<label for="epCode">Mi código personal</label>
+<form class="epGateCode" id="epCodeForm"><input id="epCode" type="text" inputmode="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="EP-XXXX-XXXX" aria-label="Código personal de acceso"><button class="epGateBtn epGateBtnGold" type="submit">Entrar</button></form>
 <p class="epGateOk" id="epCodeOk" role="status">Código correcto. Entrando…</p>
-<p class="epGateErr" id="epCodeErr" role="alert"></p>
+<p class="epGateErr" id="epCodeErr" role="alert"></p><p class="epGateCodeNote">Código personal e intransferible. Quedará guardado en este móvil durante 30 días.</p>
 </div>
 </section>
-<footer class="epGateFoot"><strong>Portada segura 17-12</strong> · Electricista Pro, de Iván Web Studio · <a href="https://www.instagram.com/ivanwebstudio.es/" target="_blank" rel="noopener noreferrer">Instagram @ivanwebstudio.es</a><br>© 2026 Iván Web Studio · Electricista Pro. Todos los derechos reservados.</footer>
+<footer class="epGateFoot"><strong>Acceso personal 17-12</strong> · Electricista Pro, de Iván Web Studio · <a href="https://www.instagram.com/ivanwebstudio.es/" target="_blank" rel="noopener noreferrer">Instagram @ivanwebstudio.es</a><br>© 2026 Iván Web Studio · Electricista Pro. Todos los derechos reservados.</footer>
 </div>
 </div>
 <script id="epGateScript">
 (function(){
-var HASH="09c0887a7fc49f9ea0327d92031bde08cc8c2379c322830a20bf555cc5c437cb",KEY="epAccessV1",TRYKEY="epAccessTriesV1",DAYS=30;
+var HASHES={"09c0887a7fc49f9ea0327d92031bde08cc8c2379c322830a20bf555cc5c437cb":"IVAN","5f61a639d5827b3ed01651f55bd56c74e2f9ba40fd0b9d9812630826f25b4d8c":"EP01","6b79ba55247ec69adf22b45da0bccfeaa4329dcbdc5d29204afeb57ace2a15ca":"EP02","140805b6835423ccd3a17afef0699d48cf5d45a905f4c376b23bd21229a1091f":"EP03","a0de2534e2d9872b651e57e86efea7688695e869863d679b96df6f2b90bcd74a":"EP04","38480bc54fc592527c9681d62f7a66a3c3d22b707faafa2474f6329ea7666d1a":"EP05","9015109ca6cbdb31851ea377800e3595c6212a475283e83068ac258cda88ee6e":"EP06","8283c2d2d24f5db31e0f61eed7013dbeb097103fecf70f75c427bd2901efb495":"EP07","99ae3dfc61cf72b4eaa622b27fabc7755e11dd21e571293e0f1157e238efda5a":"EP08","12bcdfcae2834b35b6cfb0416ca6a8e4bec0bcd0811a64408602e3b3c5c3c743":"EP09","4405e06e7950d926075a68771ebc40b30d6d9671dc2d2f3f1152ec6ee9705ff0":"EP10","7df2d45d8742ea052a8fa94d8eadc2d39a0d8393d312cf9b1f7c5f1b990084d8":"EP11","e5bd82d3f142c4b2da9e4e37c989d9d7f1441ccb49b057a15c927c3b751bd0c3":"EP12","9c690546186755cb52141a4e9c411bf64cf1afb2475c192ecf6289673c5c8294":"EP13","c9a3d72e19e8b4e36be11675c63d5b3051cd843fd70cce9fdb4a178cfd6a6774":"EP14","11ed1277a5cd0ed7444e678c71cd7452c4f401b26474555a6c0d82e1e9087e6f":"EP15","17300bfb044f0fe5910c721f7c73e9a0b9856c5d7ad5902401cc96a8c858316c":"EP16","dffb6dea4661f350754802592b6924ba5fba453b966170e43ee857984ba8f263":"EP17","8ec9e836b2583111134b874664c1c65df6fe732651cb63bafb7afea25bb03b16":"EP18","f3b4af972a62100ed41a7f2bc38eff4dfb722d707172163f0cc7432f0eccf339":"EP19","2efe5247cadea81cbf0082295901a0f0def1322fb35a60e042ed9aebece7bd87":"EP20","201b0fca3d2471483154ab67d002915560f58b5da5c7f007f462a86157661e1b":"EP21","10b43853fa3ec0833a066c2bf7fb062c8f906081cd53e0df75ef122af7de3c01":"EP22","3575a3796fbcceb3d15d0cd06eb9a7cd59f2753023c2c5a2c29efaf4047b6635":"EP23","12842cc423a331ab1f5543617cfa3c58c992338a029580507b4e1c7a0b07b8c3":"EP24"},FNV={"3733383701":"IVAN","3229041819":"EP01","1817039436":"EP02","1188424672":"EP03","112303096":"EP04","4185984200":"EP05","1255154328":"EP06","1114682978":"EP07","512944375":"EP08","3353102933":"EP09","343500564":"EP10","1489737581":"EP11","4132924352":"EP12","1521288448":"EP13","954425909":"EP14","3102245249":"EP15","3195431632":"EP16","2570686138":"EP17","71024634":"EP18","192694395":"EP19","1267151865":"EP20","3687271206":"EP21","1808749496":"EP22","3162299798":"EP23","1908161091":"EP24"},KEY="epAccessV2",TRYKEY="epAccessTriesV1",DAYS=30;
 var params=new URLSearchParams(location.search);
-function unlock(store){
+function deviceId(){try{var d=localStorage.getItem("epDeviceV1");if(!d){d="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem("epDeviceV1",d)}return d}catch(e){return ""}}
+function unlock(store,access){
  document.documentElement.classList.add("epUnlocked");
  if(document.body)document.body.classList.remove("epLocked");
  var g=document.getElementById("epGate");if(g)g.setAttribute("aria-hidden","true");
- if(store){try{localStorage.setItem(KEY,JSON.stringify({h:HASH,exp:Date.now()+DAYS*864e5}));localStorage.removeItem(TRYKEY)}catch(e){}}
+ if(store&&access){try{localStorage.setItem(KEY,JSON.stringify({h:access.h,id:access.id,device:deviceId(),exp:Date.now()+DAYS*864e5}));localStorage.removeItem(TRYKEY)}catch(e){}}
 }
+if(window.fetch&&!window.__epFetchWrapped){window.__epFetchWrapped=true;var nativeFetch=window.fetch.bind(window);window.fetch=function(input,init){try{var url=typeof input==="string"?input:(input&&input.url)||"";if(url.indexOf("electricista-pro-backend.vercel.app")>=0){var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&saved.h&&HASHES[saved.h]){init=init||{};var headers=new Headers(init.headers||(typeof input!=="string"?input.headers:undefined));headers.set("X-EP-Access",saved.h);headers.set("X-EP-Access-Id",saved.id||"");headers.set("X-EP-Device",saved.device||deviceId());init.headers=headers}}}catch(e){}return nativeFetch(input,init)}}
 function lock(){
  if(document.body)document.body.classList.add("epLocked");
  document.addEventListener("DOMContentLoaded",function(){
@@ -814,9 +864,9 @@ function sha(text){
 function verify(code){
  var clean=String(code||"").trim().toUpperCase().replace(/[\s-]+/g,"");
  var text="electricista-pro-acceso-v1:"+clean;
- return sha(text).then(function(h){return h===HASH}).catch(function(){
+ return sha(text).then(function(h){return HASHES[h]?{h:h,id:HASHES[h]}:null}).catch(function(){
   var h=2166136261;for(var i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
-  return h===0xde86ea15;
+  var id=FNV[String(h>>>0)];return id?{h:Object.keys(HASHES).filter(function(k){return HASHES[k]===id})[0],id:id}:null;
  });
 }
 window.__epGate={unlock:unlock,verify:verify};
@@ -825,13 +875,13 @@ if(params.get("firmar")){unlock(false);return}
 if(params.get("salir")){try{localStorage.removeItem(KEY)}catch(e){}}
 var stored=null;try{stored=localStorage.getItem(KEY)}catch(e){}
 var storedOk=false;
-try{var sv=JSON.parse(stored);storedOk=!!(sv&&sv.h===HASH&&sv.exp>Date.now())}catch(e){storedOk=(stored===HASH)}
+try{var sv=JSON.parse(stored);storedOk=!!(sv&&HASHES[sv.h]&&sv.id===HASHES[sv.h]&&sv.exp>Date.now())}catch(e){storedOk=false}
 if(storedOk&&!params.get("publico")){unlock(false);return}
 lock();
 var m=(location.hash||"").match(/acceso=([^&]+)/);
 if(m){
- verify(decodeURIComponent(m[1])).then(function(ok){
-  if(ok){unlock(true);try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+ verify(decodeURIComponent(m[1])).then(function(access){
+  if(access){unlock(true,access);try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
  }).catch(function(){});
 }
 document.addEventListener("DOMContentLoaded",function(){
@@ -845,13 +895,13 @@ document.addEventListener("DOMContentLoaded",function(){
   var okEl=document.getElementById("epCodeOk");if(okEl)okEl.className="epGateOk";
   var t=tries(),wait=Math.ceil((t.until-Date.now())/1000);
   if(wait>0){err.textContent="Demasiados intentos. Espera "+wait+" segundos y vuelve a intentarlo.";err.className="epGateErr show";return}
-  verify(input.value).then(function(ok){
-   if(ok){if(okEl)okEl.className="epGateOk show";unlock(true);var w=document.querySelector(".wrap");if(w){w.removeAttribute("aria-hidden");try{w.inert=false}catch(e){}}window.scrollTo(0,0)}
+  verify(input.value).then(function(access){
+   if(access){if(okEl)okEl.className="epGateOk show";unlock(true,access);var w=document.querySelector(".wrap");if(w){w.removeAttribute("aria-hidden");try{w.inert=false}catch(e){}}window.scrollTo(0,0)}
    else{
     t.n=(t.n||0)+1;
     if(t.n>=5){t.until=Date.now()+Math.min(900,60*Math.pow(2,t.n-5))*1000}
     saveTries(t);
-    err.textContent=t.until>Date.now()?"Demasiados intentos. Espera un minuto y vuelve a intentarlo.":"Ese código no es válido. Revisa el código o solicita acceso.";
+    err.textContent=t.until>Date.now()?"Demasiados intentos. Espera un minuto y vuelve a intentarlo.":"Ese código no es válido o ha sido cancelado. Revisa tu código personal o solicita acceso.";
     err.className="epGateErr show";input.select();
    }
   }).catch(function(){
@@ -877,7 +927,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <section class="panel" id="facundoSimple" aria-label="Crear presupuesto" style="display:block;visibility:visible;opacity:1">
 <span class="tag">ELECTRICISTA PRO · PRESUPUESTOS INTELIGENTES</span><h2>Tu próximo presupuesto,<br>hecho en segundos.</h2><p class="sub">Describe el trabajo con una frase, un audio o una foto. Recibes un presupuesto profesional, detallado por fases y listo para enviar, sin entregar tu receta.</p><div class="epSteps" aria-label="Cómo funciona"><span><b>1 · Describe</b>Frase, audio o foto.</span><span><b>2 · Revisa</b>Precio y alcance claros.</span><span><b>3 · Envía</b>PDF por WhatsApp y firma.</span></div>
 <textarea id="fsText" placeholder="Ej.: Para María, cambiar el cuadro, poner 12 focos LED y 6 enchufes en el salón, unas 7 horas y 25 km"></textarea>
-<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>Portada segura 17-12</strong> · Dicta el trabajo o controla toda la app por voz, sin tocar casi nada.</p><div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Foto» · «Cámara» · «Galería» · «Otra foto» · «Quita la foto» · «Crea con la foto»</li><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>
+<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>Acceso personal 17-12</strong> · Dicta el trabajo o controla toda la app por voz, sin tocar casi nada.</p><div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Foto» · «Cámara» · «Galería» · «Otra foto» · «Quita la foto» · «Crea con la foto»</li><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>
 <label id="fsAiConsentWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.4;cursor:pointer"><input id="fsAiConsent" type="checkbox" style="width:22px;height:22px;margin-top:1px;flex:0 0 auto"><span><strong>Redacción inteligente</strong><br>Acabado profesional en tu estilo. Al activarla, la descripción, un resumen de tu memoria (sin teléfono ni dirección) y tu audio o foto si los usas se envían a Electricista Pro y OpenAI, ocultando datos sensibles detectados. Desactivada, todo queda en tu móvil.</span></label><div id="fsStatus" role="status" aria-live="polite"></div>
 <div id="fsResult" aria-live="polite"></div>
 <div class="fsRefine" id="fsRefine"><button type="button" data-fs="detail" onclick="return fsRefineTap(this)">Más confianza</button><button type="button" data-fs="short" onclick="return fsRefineTap(this)">Más corto</button><button type="button" data-fs="pro" onclick="return fsRefineTap(this)">Más profesional</button><button type="button" data-fs="price" onclick="return fsRefineTap(this)">Cambiar precio</button><button type="button" data-fs="deadline" onclick="return fsRefineTap(this)">Cambiar plazo</button><button type="button" data-fs="add" onclick="return fsRefineTap(this)">Añadir algo</button><button type="button" data-fs="remove" aria-describedby="fsRefineHelp" title="Reduce el alcance para poder bajar el precio" onclick="return fsRefineTap(this)">Quitar una parte del trabajo</button></div><p class="fsRefineHelp" id="fsRefineHelp">Para bajar el precio, reduce antes el alcance.</p>
@@ -1386,7 +1436,7 @@ body.v6-simple #view-home .panel:not(#v5Guide):not(#v5QuickPanel):not(#v6Panel):
 
 <div class="panel"><h2>Tu plan, privacidad y soporte</h2>
 <div class="okbox"><strong>Electricista Pro — Plan Profesional.</strong><br>Presupuestos por fases, asistente profesional, agenda, cobros, clientes, documentos, firma de aceptación, inventario, proveedores y copia de seguridad.</div>
-<p><strong>Tu plan:</strong> el precio, la duración, la renovación y las condiciones de acceso se confirman antes de la compra. Electricista Pro no solicita datos bancarios dentro de la aplicación.</p>
+<p><strong>Tu plan:</strong> Plan Profesional fundador, 9,99 €/mes + IVA (12,09 €/mes en total); precio normal previsto, 14,99 €/mes + IVA (18,14 €/mes en total). Sin permanencia. La contratación y el cobro automático aún no están activados y Electricista Pro no solicita datos bancarios dentro de la aplicación. Tu código es personal e intransferible: si se comparte, puede cancelarse ese acceso.</p>
 <p><strong>Privacidad:</strong> clientes, presupuestos, fotos y firmas se guardan en este dispositivo y no se sincronizan automáticamente con una nube. Si activas la IA con tu consentimiento, se envían la descripción y un resumen relevante de tu memoria (estilo, tarifas, condiciones, clientes/trabajos anteriores y correcciones; sin teléfono ni dirección) para redactar como tú trabajas. Exporta una copia de seguridad periódicamente; si borras los datos del navegador sin copia, se perderán.</p>
 <p><strong>Ayuda:</strong> describe el trabajo, revisa fases, alcance y precio, y envíalo por WhatsApp o PDF. Todo el contenido generado es editable antes de enviarlo.</p>
 <p><strong>Soporte:</strong> para incidencias de acceso o contratación, utiliza el canal de contacto incluido en tu confirmación de compra. No envíes contraseñas ni datos bancarios por mensaje.</p>
@@ -3023,7 +3073,7 @@ var home=document.getElementById('view-home');if(!home)return;
 var sec=document.getElementById('facundoSimple');var secWasStatic=!!sec;if(!sec){sec=document.createElement('section');sec.className='panel';sec.id='facundoSimple';sec.setAttribute('aria-label','Crear presupuesto');
 sec.innerHTML='<span class="tag">ELECTRICISTA PRO · PRESUPUESTOS INTELIGENTES</span><h2>Tu próximo presupuesto,<br>hecho en segundos.</h2><p class="sub">Describe el trabajo con una frase, un audio o una foto. Recibes un presupuesto profesional, detallado por fases y listo para enviar, sin entregar tu receta.</p><div class="epSteps" aria-label="Cómo funciona"><span><b>1 · Describe</b>Frase, audio o foto.</span><span><b>2 · Revisa</b>Precio y alcance claros.</span><span><b>3 · Envía</b>PDF por WhatsApp y firma.</span></div>'
 +'<textarea id="fsText" placeholder="Ej.: Para María, cambiar el cuadro, poner 12 focos LED y 6 enchufes en el salón, unas 7 horas y 25 km"></textarea>'
-+'<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>Portada segura 17-12</strong> · Dicta el trabajo o controla toda la app por voz, sin tocar casi nada.</p>'
++'<div class="fsMain"><button type="button" class="pri" id="fsCreate">Crear presupuesto</button><button type="button" id="fsDictate" aria-pressed="false" onclick="return fsDictateTap(this)">🎙️ Dictar trabajo</button><button type="button" id="fsVoice" aria-pressed="false" onclick="return fsVoiceTap(this)">🗣️ Control por voz</button></div><p class="fsVoiceHint"><strong>Acceso personal 17-12</strong> · Dicta el trabajo o controla toda la app por voz, sin tocar casi nada.</p>'
 +'<div class="fsChips" id="fsChips"><button type="button" data-example="Cambiar el cuadro eléctrico completo, unas 5 horas y 15 km">Cuadro</button><button type="button" data-example="Poner 12 focos LED en el salón, unas 4 horas y 10 km">LED</button><button type="button" data-example="Avería urgente, salta el diferencial, unas 2 horas y 8 km">Avería</button><button type="button" data-example="Instalar cargador de coche eléctrico, unas 6 horas y 20 km">Cargador</button></div><details id="fsVoiceHelp"><summary>🎙️ Control por voz · qué puedo decir</summary><div class="fsVoiceHelpBody"><p><strong>🎙️ Dictar trabajo:</strong> di el trabajo completo («Para María, cambiar el cuadro y poner 12 focos LED…») y se crea solo; no interpreta órdenes.</p><p><strong>🗣️ Control por voz:</strong> solo comandos, sin dictar trabajos. Sigo escuchando hasta que digas «para» o pulses otra vez:</p><ul><li>«Foto» · «Cámara» · «Galería» · «Otra foto» · «Quita la foto» · «Crea con la foto»</li><li>«Baja» · «Sube» · «Ve arriba» · «Ve abajo» · «Ve a agenda» · «Ve a cobros»</li><li>«Pon cuadro» · «Ejemplo LED» · «Pon avería» · «Pon cargador» · «Crea el presupuesto»</li><li>«Pulsa guardar» · «Abre materiales» · cualquier botón por su nombre visible</li><li>«Rellena cliente con María» · «Dicta en campo dirección» · «Borra campo notas»</li><li>«Qué botones hay» · «Siguiente» · «Confirma» · «Cancela» · «Cierra»</li><li>«Más confianza» · «Más corto» · «Más profesional»</li><li>«Precio novecientos euros» · «Sube un diez por ciento» · «Plazo dos jornadas»</li><li>«Añade visita previa» · «Quita los enchufes del salón»</li><li>«Crear PDF» · «Enviar por WhatsApp» · «Lee el presupuesto»</li><li>«Recuerda que en cuadros doy dos años de garantía» · «Abre mi memoria»</li><li>«Activa la redacción inteligente» · «Opciones avanzadas» · «Volver a lo simple» · «Ayuda» · «Para»</li><li>«Ve a historial/clientes/factura/inventario/materiales/calculadoras» · «Guarda el presupuesto» · «Lista de compra»</li><li>«Apunta cobro de 300 euros de María» · «Busca María» · «Cuánto cuesta» · «Qué tengo hoy»</li><li>Encadena: «pon cuadro y luego envíalo por WhatsApp» · «Repite»</li></ul><p>¿Tu iPhone no deja usar el micrófono aquí? Para el trabajo, toca la caja de arriba y usa el micrófono del teclado. Para comandos, escríbelos abajo o díctalos con el micrófono del teclado:</p><div class="fsVoiceCmd"><input id="fsVoiceCmdInput" placeholder="Ej.: precio 900, más corto, crear PDF…" aria-label="Comando por voz escrito"><button type="button" id="fsVoiceCmdApply" onclick="return fsVoiceCmdTap(this)">Ejecutar</button></div></div></details>'
 +'<label id="fsAiConsentWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.4;cursor:pointer"><input id="fsAiConsent" type="checkbox" style="width:22px;height:22px;margin-top:1px;flex:0 0 auto"><span><strong>Redacción inteligente</strong><br>Acabado profesional en tu estilo. Al activarla, la descripción, un resumen de tu memoria (sin teléfono ni dirección) y tu audio o foto si los usas se envían a Electricista Pro y OpenAI, ocultando datos sensibles detectados. Desactivada, todo queda en tu móvil.</span></label>'
 +'<div id="fsStatus" role="status" aria-live="polite"></div>'
