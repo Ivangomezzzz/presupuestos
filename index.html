@@ -891,12 +891,12 @@ body.epLocked{overflow:hidden!important}
 </div>
 <div class="epGateCodeBox">
 <h3>Tu acceso personal</h3>
-<p>Tu código es personal y queda ligado a tu móvil.</p>
+<p>Tu código es personal, queda ligado a tu móvil y da acceso durante 30 días. Al renovar tu suscripción, seguirá funcionando.</p>
 <label for="epCode">Mi código personal</label>
 <form class="epGateCode" id="epCodeForm"><input id="epCode" type="text" inputmode="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="EP-XXXX-XXXX" aria-label="Código personal de acceso"><button class="epGateBtn epGateBtnGold" type="submit">Entrar</button></form>
 <p class="epGateOk" id="epCodeOk" role="status">Código correcto. Entrando…</p>
 <p class="epGateErr" id="epCodeErr" role="alert"></p>
-<p class="epGateCodeNote">Quedará guardado en este móvil durante 30 días.</p>
+<p class="epGateCodeNote">Solo funciona en este móvil. Si no renuevas, dejará de funcionar al terminar tu periodo de 30 días.</p>
 <div class="epGateCtas"><a class="epGateBtn epGateBtnGold" href="https://wa.me/34622185319?text=Hola%2C%20quiero%20acceso%20a%20Electricista%20Pro" target="_blank" rel="noopener noreferrer">Solicitar acceso</a><a class="epGateBtn" href="https://www.instagram.com/ivanwebstudio.es/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
 </div>
 </section>
@@ -970,6 +970,7 @@ function revalidate(force){
    return res;
   }
   expel(res.code==="device_bound"?"Este código ya está activado en otro móvil. Cada código funciona en un solo móvil: pide tu propio acceso."
+   :res.code==="access_expired"?"Tu acceso de 30 días ha terminado. Renueva tu suscripción para seguir usando Electricista Pro."
    :res.code==="access_revoked"?"Este acceso ha sido cancelado y la sesión se ha cerrado. Solicita tu propio acceso."
    :"Tu acceso ya no es válido y la sesión se ha cerrado. Introduce tu código personal o solicita acceso.");
   return res;
@@ -1027,11 +1028,15 @@ if(signing){
  lock();return;
 }
 lock();
+// Contador anónimo de visitas a la portada: solo un número agregado en el
+// servidor, sin identificadores ni datos personales. Una vez por sesión.
+try{if(!signing&&!sessionStorage.getItem("epViewCounted")){sessionStorage.setItem("epViewCounted","1");
+fetch("https://electricista-pro-backend.vercel.app/api/stats",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"landing_view"}),keepalive:true}).catch(function(){});}}catch(e){}
 var m=(location.hash||"").match(/acceso=([^&]+)/);
 if(m&&!params.get("publico")){
  login(decodeURIComponent(m[1])).then(function(res){
   if(res.ok){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}window.scrollTo(0,0)}
-  else showGateError(res.code==="device_bound"?"Este código ya está activado en otro móvil. Cada código funciona en un solo móvil: pide tu propio acceso.":"Ese código no es válido o ha sido cancelado. Revisa tu código personal o solicita acceso.");
+  else showGateError(res.code==="device_bound"?"Este código ya está activado en otro móvil. Cada código funciona en un solo móvil: pide tu propio acceso.":res.code==="access_expired"?"Tu acceso de 30 días ha terminado. Renueva tu suscripción para seguir usando Electricista Pro.":"Ese código no es válido o ha sido cancelado. Revisa tu código personal o solicita acceso.");
  });
 }else if(saved()&&!params.get("publico")){
  revalidate(true);
@@ -1060,6 +1065,7 @@ document.addEventListener("DOMContentLoaded",function(){
      saveTries(t);
     }
     err.textContent=res.code==="device_bound"?"Este código ya está activado en otro móvil. Cada código funciona en un solo móvil: pide tu propio acceso."
+     :res.code==="access_expired"?"Tu acceso de 30 días ha terminado. Renueva tu suscripción para seguir usando Electricista Pro."
      :res.code==="attempts_blocked"?"Demasiados intentos. Espera unos minutos y vuelve a intentarlo."
      :res.code==="offline"?"No se ha podido comprobar el código. Revisa tu conexión e inténtalo otra vez."
      :t.until>Date.now()?"Demasiados intentos. Espera un minuto y vuelve a intentarlo."
