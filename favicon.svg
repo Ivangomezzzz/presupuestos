@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Electricista Pro">
+  <title>Electricista Pro</title>
+  <desc>Logotipo de Electricista Pro: rayo dorado sobre fondo azul marino.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102F52"/>
+      <stop offset="1" stop-color="#051121"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8E4A4"/>
+      <stop offset=".55" stop-color="#E3C26A"/>
+      <stop offset="1" stop-color="#B78A25"/>
+    </linearGradient>
+    <clipPath id="round"><rect x="16" y="16" width="480" height="480" rx="112"/></clipPath>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <g clip-path="url(#round)">
+    <ellipse cx="120" cy="-40" rx="330" ry="190" fill="#FFFFFF" opacity=".09"/>
+    <path d="M274 105 L166 274 H231 L202 407 L346 220 H278 Z" fill="#020812" opacity=".45" transform="translate(0 11)"/>
+    <path d="M274 105 L166 274 H231 L202 407 L346 220 H278 Z" fill="url(#gold)"/>
+  </g>
+  <rect x="30" y="30" width="452" height="452" rx="100" fill="none" stroke="#D8B45A" stroke-opacity=".75" stroke-width="7"/>
+</svg>
