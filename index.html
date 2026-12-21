@@ -2,7 +2,7 @@
 <html lang="es-ES"><head><script id="scrollIntoViewPolyfill">if(window.Element&&!Element.prototype.scrollIntoView){Element.prototype.scrollIntoView=function(){}}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b2447">
-<title>App de presupuestos para electricistas | Electricista Pro</title>
+<title>App de presupuestos para electricistas en España | Electricista Pro</title>
 <!-- Electricista Pro © 2026 Iván Web Studio. Todos los derechos reservados. -->
 <meta name="author" content="Iván Web Studio">
 <meta name="copyright" content="© 2026 Iván Web Studio. Todos los derechos reservados.">
@@ -20,14 +20,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Electricista Pro">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="App de presupuestos para electricistas | Electricista Pro">
+<meta property="og:title" content="App de presupuestos para electricistas en España | Electricista Pro">
 <meta property="og:description" content="Dicta, escribe o manda una foto y recibe un presupuesto profesional listo para enviar por WhatsApp. 9,99 €/mes + IVA, sin permanencia.">
 <meta property="og:url" content="https://ivangomezzzz.github.io/presupuestos/">
 <meta property="og:image" content="https://ivangomezzzz.github.io/presupuestos/og-electricista-pro.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
+
 <meta property="og:image:alt" content="Logo de Electricista Pro">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="App de presupuestos para electricistas | Electricista Pro">
+<meta name="twitter:title" content="App de presupuestos para electricistas en España | Electricista Pro">
 <meta name="twitter:description" content="Presupuestos profesionales para electricistas desde el móvil, en minutos. 9,99 €/mes + IVA.">
 <meta name="twitter:image" content="https://ivangomezzzz.github.io/presupuestos/og-electricista-pro.png">
 <meta name="twitter:image:alt" content="Logo de Electricista Pro">
@@ -299,7 +300,7 @@ window.showPdfFallback=function(blob,filename,text,title,statusMsg){
   try{pdfUrl=URL.createObjectURL(blob)}catch(e){}
   if(window.__lastPdfBytes){try{var bin='';for(var bi=0;bi<window.__lastPdfBytes.length;bi+=8192)bin+=String.fromCharCode.apply(null,window.__lastPdfBytes.subarray(bi,bi+8192));dataUrl='data:application/pdf;base64,'+btoa(bin)}catch(e){}}
   if(!pdfUrl)pdfUrl=dataUrl;
-  var published=/^https?:$/.test(location.protocol)&&location.hostname==='ivangomezzzz.github.io';
+  var published=/^https?:$/.test(location.protocol)&&(location.hostname==='electricista-pro.es'||location.hostname==='www.electricista-pro.es'||location.hostname==='ivangomezzzz.github.io');
   var box=document.createElement('div');box.id='pdfFallback';
   box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Documento listo');
   box.style.cssText='position:fixed;inset:0;z-index:10001;background:rgba(7,24,47,.72);padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-sizing:border-box';
@@ -428,7 +429,7 @@ window.showPdfFallback=function(blob,filename,text,title,statusMsg){
   return box;
 };
 window.sharePdfWhatsApp=async function(blob,filename,text,title,setStatus,alreadyFallback){
-  var published=/^https?:$/.test(location.protocol)&&location.hostname==='ivangomezzzz.github.io';
+  var published=/^https?:$/.test(location.protocol)&&(location.hostname==='electricista-pro.es'||location.hostname==='www.electricista-pro.es'||location.hostname==='ivangomezzzz.github.io');
   function guide(){
     return 'No se pudo compartir el PDF aquí. Prueba Guardar imagen o Copiar.';
   }
@@ -864,7 +865,7 @@ body.epLocked{overflow:hidden!important}
 <section class="epGateHero">
 <div>
 <span class="epGateTag">PRESUPUESTOS PARA ELECTRICISTAS</span>
-<h1>Presupuestos profesionales, <em>en minutos.</em></h1>
+<h1>Presupuestos para electricistas, <em>en minutos.</em></h1>
 <p class="epGateLead"><strong>Dicta, escribe o manda una foto.</strong> Electricista Pro prepara un presupuesto claro por fases, con el precio al final y listo para enviar por WhatsApp.</p>
 <div class="epHeroPrice"><strong>9,99 €<span>/mes + IVA</span></strong><span><b>12,09 €/mes en total</b><br>Precio fundador · Sin permanencia</span></div>
 <div class="epGateCtas"><a class="epGateBtn epGateBtnGold" href="https://wa.me/34622185319?text=Hola%2C%20quiero%20acceso%20a%20Electricista%20Pro" target="_blank" rel="noopener noreferrer">Quiero mi acceso →</a><a class="epGateBtn" href="#epAcceso">Ya tengo mi código</a></div>
@@ -878,7 +879,7 @@ body.epLocked{overflow:hidden!important}
 <div class="epPhoneRow"><b>1</b><span><strong>Revisión</strong> de la instalación y preparación.</span></div>
 <div class="epPhoneRow"><b>2</b><span><strong>Sustitución del cuadro</strong> y protecciones al día.</span></div>
 <div class="epPhoneRow"><b>3</b><span><strong>Alumbrado y comprobación</strong> final con el cliente.</span></div>
-<div class="epPhonePrice"><span>Ejemplo para tu cliente<br>IVA incluido</span><strong>685 €</strong></div>
+<div class="epPhonePrice"><span>Ejemplo ficticio para tu cliente<br>IVA incluido</span><strong>685 €</strong></div>
 <div class="epPhoneSend">Enviar PDF por WhatsApp</div>
 </div></div></div>
 </section>
@@ -906,7 +907,7 @@ body.epLocked{overflow:hidden!important}
 <p class="epGateOk" id="epCodeOk" role="status">Código correcto. Entrando…</p>
 <p class="epGateErr" id="epCodeErr" role="alert"></p>
 <p class="epGateCodeNote">Solo funciona en este móvil. Si no renuevas, dejará de funcionar al terminar tu periodo de 30 días.</p>
-<div class="epGateCtas"><a class="epGateBtn epGateBtnGold" href="https://wa.me/34622185319?text=Hola%2C%20quiero%20acceso%20a%20Electricista%20Pro" target="_blank" rel="noopener noreferrer">Solicitar acceso</a><a class="epGateBtn" href="https://www.instagram.com/ivanwebstudio.es/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+<div class="epGateCtas"><a class="epGateBtn epGateBtnGold" href="https://wa.me/34622185319?text=Hola%2C%20quiero%20acceso%20a%20Electricista%20Pro" target="_blank" rel="noopener noreferrer">Solicitar acceso</a><a class="epGateBtn" href="mailto:contacto.ivanwebstudio@gmail.com?subject=Quiero%20acceso%20a%20Electricista%20Pro">Pedir acceso por email</a><a class="epGateBtn" href="https://www.instagram.com/ivanwebstudio.es/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
 </div>
 </section>
 <section aria-label="Preguntas frecuentes sobre Electricista Pro" style="max-width:860px;margin:28px auto 0;text-align:left"><h2 style="font-size:30px;margin:0 0 14px">Preguntas frecuentes</h2><details style="background:#fff;border:1px solid #dfe6ee;border-radius:16px;padding:16px 18px;margin:0 0 10px"><summary style="font-weight:700;cursor:pointer">¿Cómo hago un presupuesto con Electricista Pro?</summary><p style="margin:10px 0 0;color:#42566b">Dicta, escribe o manda una foto del trabajo. Electricista Pro prepara un presupuesto profesional por fases, con qué incluye, qué no incluye y el precio claro al final.</p></details><details style="background:#fff;border:1px solid #dfe6ee;border-radius:16px;padding:16px 18px;margin:0 0 10px"><summary style="font-weight:700;cursor:pointer">¿Cuánto cuesta Electricista Pro?</summary><p style="margin:10px 0 0;color:#42566b">El precio fundador es 9,99 € al mes + IVA, 12,09 € al mes en total, sin permanencia. Después será 14,99 € al mes + IVA.</p></details><details style="background:#fff;border:1px solid #dfe6ee;border-radius:16px;padding:16px 18px;margin:0 0 10px"><summary style="font-weight:700;cursor:pointer">¿Puedo enviar el presupuesto por WhatsApp y recoger la firma?</summary><p style="margin:10px 0 0;color:#42566b">Sí. Puedes enviar el PDF por WhatsApp y tu cliente puede firmar desde su propio móvil.</p></details><details style="background:#fff;border:1px solid #dfe6ee;border-radius:16px;padding:16px 18px;margin:0 0 10px"><summary style="font-weight:700;cursor:pointer">¿Necesito instalar algo para usarla?</summary><p style="margin:10px 0 0;color:#42566b">No. Electricista Pro funciona desde el móvil con tu código personal de acceso, sin instalar nada.</p></details><details style="background:#fff;border:1px solid #dfe6ee;border-radius:16px;padding:16px 18px;margin:0 0 10px"><summary style="font-weight:700;cursor:pointer">¿Sirve para electricistas autónomos y pequeñas empresas?</summary><p style="margin:10px 0 0;color:#42566b">Sí. Está pensada para electricistas e instaladores que preparan presupuestos desde el móvil y los envían por WhatsApp, sin instalar nada.</p></details></section>
