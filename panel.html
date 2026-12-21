@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Electricista Pro · Panel privado</title>
-<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="logo-192.png" type="image/png" sizes="192x192"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="logo-180.png" sizes="180x180">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#071426;color:#eef4fb}
 main{max-width:760px;margin:0 auto;padding:28px 18px 48px}
@@ -61,7 +61,8 @@ th{color:#e8cd82;font-size:12px;letter-spacing:.06em}
 <div class="card" id="renewCard">
 <h2 style="margin:0 0 8px;font-size:20px">Renovar acceso pagado</h2>
 <p class="note" style="margin:0">Cada código funciona en un solo móvil durante 30 días desde que se activa. Cuando un electricista pague, elige su código y pulsa renovar: se añaden 30 días. Si no paga, dejará de funcionar solo. Todavía no hay cobro automático en la página.</p>
-<div class="row"><select id="renewId" aria-label="Código a renovar"></select><button type="button" id="renewBtn">Marcar pagado · +30 días</button></div>
+<div class="row"><select id="renewId" aria-label="Código a renovar"></select><button type="button" id="renewBtn">Marcar pagado · +30 días</button><button type="button" class="ghost" id="rebindBtn">Permitir entrar en el dominio nuevo</button></div>
+<p class="note">El botón del dominio nuevo arma un único cambio de móvil para el código elegido, sin añadir días. Úsalo para EP01 y EP02 justo antes de decirles que entren en electricista-pro.es con su mismo código.</p>
 <p class="note" id="renewStatus" role="status"></p>
 <div style="overflow-x:auto"><table id="accessTable"></table></div>
 </div>
@@ -81,7 +82,7 @@ var LABELS=[
  ["landing_view","Visitas a la portada (14 días)"],
  ["access_success","Entradas con código personal"],
  ["activeCodesToday","Códigos activos hoy"],
- ["ai_quote","Presupuestos con IA"],
+ ["ai_quote","Presupuestos con IA"],["ai_fallback_local","Presupuestos en local (IA no disponible)"],
  ["transcribe","Dictados por voz"],
  ["sign_create","Enlaces de firma creados"],
  ["sign_signed","Presupuestos firmados"],
@@ -98,7 +99,7 @@ function render(data){
   var span=document.createElement("span");span.textContent=pair[1];
   div.appendChild(b);div.appendChild(span);cards.appendChild(div);
  });
- var cols=[["day","Día"],["landing_view","Visitas"],["access_success","Entradas"],["activeCodes","Códigos"],["ai_quote","IA"],["transcribe","Voz"],["sign_signed","Firmas"]];
+ var cols=[["day","Día"],["landing_view","Visitas"],["access_success","Entradas"],["activeCodes","Códigos"],["ai_quote","IA"],["ai_fallback_local","Local"],["transcribe","Voz"],["sign_signed","Firmas"]];
  var table=document.getElementById("days");table.innerHTML="";
  var thead=document.createElement("tr");
  cols.forEach(function(c){var th=document.createElement("th");th.textContent=c[1];thead.appendChild(th)});
@@ -175,6 +176,17 @@ document.getElementById("renewBtn").addEventListener("click",function(){
    status.textContent=res.data.activated?("Hecho: "+id+" tiene acceso hasta el "+new Date(res.data.paidUntil).toLocaleDateString("es-ES")+"."):("Hecho: "+id+" tendrá "+res.data.daysLeft+" días desde que active su código.");
    loadAccesses();
   }else status.textContent="No se ha podido renovar. Revisa la conexión y que el backend nuevo esté desplegado.";
+ });
+});
+document.getElementById("rebindBtn").addEventListener("click",function(){
+ var id=document.getElementById("renewId").value;
+ var status=document.getElementById("renewStatus");
+ if(!id){status.textContent="Elige un código.";return}
+ if(!window.confirm("¿Permitir que "+id+" entre una vez con su mismo código en electricista-pro.es? No se añaden días."))return;
+ status.textContent="Preparando el cambio para "+id+"…";
+ accessApi({action:"rebind",id:id,reason:"domain_migration"}).then(function(res){
+  if(res.ok){status.textContent="Hecho: "+id+" ya puede entrar una vez en el dominio nuevo con su mismo código.";loadAccesses();}
+  else status.textContent="No se ha podido preparar. Revisa que el backend nuevo esté desplegado.";
  });
 });
 document.getElementById("refresh").addEventListener("click",function(){var v=saved();if(v)load(v.token)});
