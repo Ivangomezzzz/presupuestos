@@ -3724,15 +3724,21 @@ function buildText(){
  includes=includes.slice(0,4);
  var excludes=cleanList(val('excludes'),['Trabajos no descritos en este presupuesto','Averías ocultas que aparezcan durante el trabajo','Albañilería, pintura y trámites de terceros salvo indicación expresa']).slice(0,3);
  function splitCents(totalCents,shares){var raw=shares.map(function(sh){return totalCents*sh}),amt=raw.map(function(r){return Math.floor(r)}),rest=totalCents-amt.reduce(function(a,b){return a+b},0);raw.map(function(r,i){return[r-Math.floor(r),i]}).sort(function(a,b){return b[0]-a[0]}).forEach(function(x){if(rest>0){amt[x[1]]+=1;rest-=1}});return amt.map(function(c){return c/100})}
- var phaseAmounts=splitCents(totalC,[0.14,0.61,0.25]);
+ function coherentShares(sh){if(sh.length!==3)return sh;
+  if(sh[1]<0.55||sh[1]>0.85||sh[0]>0.22||sh[2]>0.22||sh[0]<0.05||sh[2]<0.05)return[0.15,0.70,0.15];
+  if(sh[2]>sh[0]*1.05){var side=(sh[0]+sh[2])/2;return[side,sh[1],side]}return sh}
+ function splitClean(totalCents,shares){var unit=totalCents%100===0?100:1;
+  return splitCents(totalCents/unit,shares).map(function(x){return x*unit/100})}
+ var phaseAmounts=splitClean(totalC,[0.15,0.70,0.15]);
  var phases=[
-  {title:'Valoración y preparación',amount:phaseAmounts[0],bullets:['Revisión previa, alcance cerrado y trabajo planificado antes de empezar.']},
-  {title:'Ejecución llave en mano',amount:phaseAmounts[1],bullets:[displayTitle+'. '+jobBenefit(title)]},
-  {title:'Comprobación y entrega',amount:phaseAmounts[2],bullets:['Funcionamiento comprobado, entrega explicada, zona recogida y garantía indicada.']}];
+  {title:'Preparación segura del trabajo',amount:phaseAmounts[0],bullets:['Revisión de la instalación y alcance cerrado antes de empezar. Así no aparecen sorpresas ni gastos nuevos a mitad de trabajo.']},
+  {title:'Trabajo principal llave en mano',amount:phaseAmounts[1],bullets:['Es la parte principal del precio: '+displayTitle.charAt(0).toLowerCase()+displayTitle.slice(1)+'. '+jobBenefit(title)]},
+  {title:'Puesta en marcha y entrega',amount:phaseAmounts[2],bullets:['Comprobación de que todo funciona, entrega explicada y zona recogida. Si algo no responde como debe, se corrige antes de entregar, no después.']}];
  var aiPh=window.__epAiPhases;
  if(aiPh&&aiPh.length>=2&&t.total>0){var aiSum=aiPh.reduce(function(a,p){return a+p.amount},0);
-  if(aiSum>0){var aiAmounts=splitCents(totalC,aiPh.map(function(p){return p.amount/aiSum}));
-   phases=aiPh.map(function(p,i){var det=String(p.detail||'').replace(/\s+/g,' ').split(/(?<=[.!?])\s/)[0].slice(0,180);
+  if(aiSum>0){var aiAmounts=splitClean(totalC,coherentShares(aiPh.map(function(p){return p.amount/aiSum})));
+   phases=aiPh.map(function(p,i){var det=String(p.detail||'').replace(/\s+/g,' ').trim();
+    var parts=det.match(/[^.!?]+[.!?]/g);if(parts)det=parts.slice(0,2).join(' ');det=det.slice(0,300);
    return{title:p.title,amount:aiAmounts[i],bullets:[det||p.title]}})}}
  var deadline=val('deadline')||'A convenir';
  var warranty=val('warranty')||mem.terms.warranty||'1 año en mano de obra';
@@ -3742,7 +3748,7 @@ function buildText(){
  var pctMatch=payTerms.match(/(\d+(?:[.,]\d+)?)\s*%/);var depositC=pctMatch?Math.round(totalC*parseFloat(pctMatch[1].replace(',','.'))/100):(val('deposit')!==''?Math.round((+val('deposit')||0)*100):Math.round(totalC*0.4));depositC=Math.max(0,Math.min(totalC,depositC));var deposit=depositC/100;
  var today=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'});
  var txt='PRESUPUESTO\n'+displayTitle+(client?'\nCliente: '+client:'')+'\nFecha: '+today+'\n\n'+intro
-  +'\n\nDE DÓNDE SALE EL PRECIO\n'+phases.map(function(p,i){return(i+1)+'. '+p.title+' — '+money(p.amount)+'\n   • '+p.bullets[0]}).join('\n')+'\nImportes de fase con IVA incluido; suman el total llave en mano.'
+  +'\n\nDE DÓNDE SALE EL PRECIO\n'+phases.map(function(p,i){return(i+1)+'. '+p.title+' — '+money(p.amount)+'\n   • '+p.bullets[0]}).join('\n')+'\nNo son cargos aparte: es el reparto del precio cerrado (IVA incluido), para que veas qué pagas en cada parte.'
   +'\n\nQUÉ INCLUYE\n'+includes.map(function(x){return'✓ '+x}).join('\n')
   +'\n\nQUÉ NO INCLUYE\n'+excludes.map(function(x){return'✗ '+x}).join('\n')
   +'\n\nCONDICIONES\n• Plazo: '+deadline+'.\n• Garantía: '+warranty+'.\n• Pago: '+payTerms+'.'
