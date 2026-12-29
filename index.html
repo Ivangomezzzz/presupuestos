@@ -2871,7 +2871,7 @@ function applyQuote(result,originalText){
  setVal('excludes',cleanList(quote.excludes,20,300).join('\n'));
  setVal('deadline',cleanText(quote.deadline,160));
  setVal('warranty',cleanText(quote.warranty,200));
- setVal('payTerms',cleanText(quote.payTerms,240));
+ setVal('payTerms',/inversi[oó]n|base imponible|total:/i.test(String(quote.payTerms||''))?'40 % al aceptar y resto al terminar':cleanText(quote.payTerms,240));
  var labor=cleanNumber(quote.labor,0,0,1000000);
  var materials=cleanNumber(quote.materials,0,0,1000000);
  var travel=cleanNumber(quote.travel,0,0,1000000);
@@ -2880,6 +2880,11 @@ function applyQuote(result,originalText){
  if([0,4,10,21].indexOf(iva)<0)iva=21;
  var base=Math.max(0,labor+materials+travel-discount);
  var total=base*(1+iva/100);
+ var explicitTotal=null,priceText=String(originalText||'')+' '+String(quote.payTerms||'');
+ var pm=priceText.match(/(?:precio(?: llave en mano)?|total(?: a pagar)?|presupuesto de)\D{0,24}(\d+(?:[.,]\d+)?)\s*(?:€|euros?)/i)||priceText.match(/total:\s*(\d+(?:[.,]\d+)?)\s*(?:€|euros?)/i);
+ if(pm)explicitTotal=parseFloat(pm[1].replace(',','.'));
+ if(explicitTotal>0&&Math.abs(total-explicitTotal)>0.01){base=explicitTotal/(1+iva/100);labor=base;materials=0;travel=0;discount=0;total=explicitTotal}
+ if(total<=0){var tm=priceText.match(/(\d{3,}(?:[.,]\d+)?)\s*(?:€|euros?)/);if(tm){total=parseFloat(tm[1].replace(',','.'));base=total/(1+iva/100);labor=base;materials=0;travel=0;discount=0}}
  var anchorNote='';
  try{
   var anchor=window.FacundoSimple&&window.FacundoSimple.priceAnchor?window.FacundoSimple.priceAnchor(originalText+' '+aiTitle):null;
@@ -2903,7 +2908,8 @@ function applyQuote(result,originalText){
  else if(rawDeposit>=5&&rawDeposit<=90&&rawDeposit<total*.08)depositEuros=total*rawDeposit/100;
  setVal('deposit',Math.round(Math.min(total,depositEuros)*100)/100);
 
- var phases=Array.isArray(quote.phases)?quote.phases.slice(0,8):[];
+ var phases=Array.isArray(quote.phases)?quote.phases.slice(0,3):[];
+ window.__epAiPhases=phases.map(function(p){return{title:cleanText(p&&p.title,80),detail:cleanText(p&&p.detail,180),amount:cleanNumber(p&&p.amount,0,0,1000000)}}).filter(function(p){return p.title&&p.amount>0});
  var box=el('phases');
  if(box){
   box.innerHTML='';
@@ -3704,64 +3710,48 @@ function syncCommercialFields(intro,phases,includes,excludes){set('intro',intro)
   d.querySelector('.ptitle').value=p.title;d.querySelector('.pdetail').value=p.bullets.join('\n');box.appendChild(d)})}
 function buildText(){
  var client=val('client'),title=val('title')||'Trabajo eléctrico',t=totals();
- var phases=commercialPhases(title);
- var standardIncludes=['Planificación y organización completa del trabajo','Ejecución integral del alcance contratado','Mano de obra completa','Material necesario para dejar el trabajo terminado y seguro','Comprobación final de funcionamiento','Entrega explicada y zona de trabajo recogida','Garantía de mano de obra indicada en las condiciones'];
- var includes=cleanList(val('includes'),standardIncludes);
- standardIncludes.forEach(function(x){if(includes.indexOf(x)<0)includes.push(x)});
- includes=includes.slice(0,detail===0?4:8);
- var standardExcludes=['Trabajos o mejoras no descritos expresamente en esta propuesta','Averías o defectos ocultos que solo puedan detectarse durante la ejecución','Albañilería, pintura o acabados decorativos salvo indicación expresa','Trámites, permisos, tasas o actuaciones de terceros salvo indicación expresa','Modificaciones del alcance solicitadas después de aceptar la propuesta, que se valorarán antes de ejecutarlas'];
- var excludes=cleanList(val('excludes'),standardExcludes);
- standardExcludes.forEach(function(x){if(excludes.indexOf(x)<0)excludes.push(x)});
- excludes=excludes.slice(0,detail===0?3:7);
- var first=(client||'').split(' ')[0];
- var opening=mem.style.openingPhrase||(pro?('Estimado/a '+(client||'cliente')+':'):(first?('Hola '+first+':'):'Hola:'));
- var intro=opening+'\n'+(pro
-  ?'Le presento esta propuesta para que conozca con total claridad el resultado contratado, el alcance exacto, las condiciones de ejecución y el importe final antes de tomar una decisión. '+jobBenefit(title)+' El precio se detalla al final, una vez definido todo lo que incluye el servicio.'
-  :'Te presento esta propuesta para que conozcas con total claridad el resultado contratado, el alcance exacto, las condiciones de ejecución y el importe final antes de tomar una decisión. '+jobBenefit(title)+' El precio se detalla al final, una vez definido todo lo que incluye el servicio.');
- var deposit=val('deposit')!==''?+val('deposit'):Math.round(t.total*(((mem.terms.depositPct===null||mem.terms.depositPct===undefined)?40:mem.terms.depositPct)/100));
- var closing=(mem.style.closingPhrase&&(mem.style.avoidPhrases||[]).indexOf(mem.style.closingPhrase)<0?mem.style.closingPhrase:'')||(pro?'Para aceptar esta propuesta, basta con que me lo confirme por este mismo medio. A partir de ese momento coordinaremos la fecha de ejecución y el abono de la señal indicada. Si desea modificar el alcance, lo revisaremos y confirmaremos cualquier variación antes de comenzar.':'Para aceptar esta propuesta, basta con que me lo confirmes por este mismo medio. A partir de ese momento coordinaremos la fecha de ejecución y el abono de la señal indicada. Si quieres modificar el alcance, lo revisaremos y confirmaremos cualquier variación antes de empezar.');
  var displayTitle=title.indexOf('+')>=0?'Trabajo eléctrico completo, seguro y listo para usar':outcomeTitle(title);
- var outcomes=String(title||'Trabajo eléctrico').split(/\s*\+\s*/).map(outcomeTitle);
- var scope=detail===0?'':'\n\nALCANCE CONTRATADO\n'+outcomes.map(function(x){return'• '+x}).join('\n')
-  +(pro?'\nEl alcance anterior constituye el resultado completo contratado. Todo lo no enumerado en este apartado o en “Qué incluye” queda fuera de la propuesta y, si fuera necesario, se valorará por separado antes de ejecutarlo.':'\nEl alcance anterior constituye el resultado completo contratado. Todo lo no enumerado en este apartado o en “Qué incluye” queda fuera de la propuesta y, si fuera necesario, se valorará por separado antes de ejecutarlo.');
- var why=detail===0?'':'\n\nDE DÓNDE SALE EL IMPORTE\n'
-  +'• Alcance cerrado: el precio cubre el resultado completo descrito, con sus límites definidos antes de empezar.\n'
-  +'• Planificación y ejecución profesional: incluye organizar el trabajo, asumir su ejecución integral y resolverlo con criterio y responsabilidad.\n'
-  +'• Material y medios necesarios: todo lo imprescindible para entregar el resultado terminado y seguro está contemplado en el importe, sin necesidad de contratarlo por separado.\n'
-  +'• Comprobación y entrega: el trabajo se verifica, se entrega explicado y queda listo para su uso normal.\n'
-  +'• Garantía y respaldo: la propuesta incluye la garantía de mano de obra indicada y la atención posterior ante cualquier incidencia relacionada.\n'
-  +(pro?'• Sin cargos ocultos: si apareciera una circunstancia no prevista, se le informará y se le pedirá autorización antes de realizar cualquier actuación adicional.':'• Sin cargos ocultos: si apareciera una circunstancia no prevista, se te informará y se te pedirá autorización antes de realizar cualquier actuación adicional.');
- var deadline=val('deadline')||'A convenir según disponibilidad y aceptación de la propuesta';
+ var opening=pro?('Estimado/a '+(client||'cliente')+':'):('Hola'+(client?' '+client.split(' ')[0]:'')+':');
+ var intro=opening+'\nTe dejo el presupuesto del trabajo, con el precio cerrado al final.';
+ var rawIncludes=cleanList(val('includes'),[]).filter(function(x){return !/mano de obra|material necesario|planificaci[oó]n y organizaci[oó]n|ejecuci[oó]n integral|garant[ií]a/i.test(x)});
+ var includes=[];rawIncludes.forEach(function(x){if(includes.indexOf(x)<0)includes.push(x)});
+ if(!includes.length)includes=[displayTitle];
+ if(includes.indexOf('Comprobación final y entrega explicada')<0)includes.push('Comprobación final y entrega explicada');
+ includes=includes.slice(0,4);
+ var excludes=cleanList(val('excludes'),['Trabajos no descritos en este presupuesto','Averías ocultas que aparezcan durante el trabajo','Albañilería, pintura y trámites de terceros salvo indicación expresa']).slice(0,3);
+ var phaseWeights=[0.14,0.61,0.25],phaseAmounts=[],phaseUsed=0;
+ phaseWeights.forEach(function(w,i){var a=i<phaseWeights.length-1?Math.round(t.total*w):Math.round((t.total-phaseUsed)*100)/100;phaseAmounts.push(a);phaseUsed+=a});
+ var phases=[
+  {title:'Valoración y preparación',amount:phaseAmounts[0],bullets:['Revisión previa, alcance cerrado y trabajo planificado antes de empezar.']},
+  {title:'Ejecución llave en mano',amount:phaseAmounts[1],bullets:[displayTitle+'. '+jobBenefit(title)]},
+  {title:'Comprobación y entrega',amount:phaseAmounts[2],bullets:['Funcionamiento comprobado, entrega explicada, zona recogida y garantía indicada.']}];
+ var aiPh=window.__epAiPhases;
+ if(aiPh&&aiPh.length>=2&&t.total>0){var aiSum=aiPh.reduce(function(a,p){return a+p.amount},0);
+  if(aiSum>0){var used=0;phases=aiPh.map(function(p,i){var amt=i<aiPh.length-1?Math.round(t.total*p.amount/aiSum):Math.round((t.total-used)*100)/100;used+=amt;
+   var det=String(p.detail||'').split(/(?<=[.!?])\s/)[0].slice(0,180);
+   return{title:p.title,amount:amt,bullets:[det||p.title]}})}} 
+ var deadline=val('deadline')||'A convenir';
  var warranty=val('warranty')||mem.terms.warranty||'1 año en mano de obra';
  var payTerms=val('payTerms')||mem.terms.payTerms||'A convenir';
- var conditions='\n\nCONDICIONES DE LA PROPUESTA'
-  +'\n• Plazo estimado de ejecución: '+deadline+'.'
-  +'\n• Inicio del trabajo: una vez aceptada la propuesta, coordinada la fecha y abonada la señal indicada.'
-  +'\n• Garantía: '+warranty+'. Cubre la mano de obra del trabajo contratado; no cubre averías ajenas, manipulaciones posteriores ni defectos preexistentes fuera del alcance.'
-  +'\n• Forma de pago: '+payTerms+'.'
-  +(val('validity')?'\n• Validez: esta propuesta y su importe se mantienen durante '+val('validity')+' días desde su emisión.':'')
-  +(detail===0?'':'\n• Cambios de alcance: cualquier ampliación o modificación se valorará y deberá aceptarse antes de ejecutarla.'
-  +'\n• Imprevistos: si aparece una circunstancia oculta que afecte al alcance, se informará antes de continuar; no se aplicará ningún cargo adicional sin autorización previa.'
-  +(pro?'\n• Acceso y preparación: para cumplir el plazo, será necesario facilitar el acceso a la zona de trabajo en la fecha acordada.':'\n• Acceso y preparación: para cumplir el plazo, será necesario facilitar el acceso a la zona de trabajo en la fecha acordada.'));
+ if(/inversi[oó]n|base imponible|total:/i.test(payTerms))payTerms='40 % al aceptar y resto al terminar';
+ var deposit=val('deposit')!==''?+val('deposit'):Math.round(t.total*0.4);
  var today=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'});
- var header='PRESUPUESTO\n'+displayTitle+(client?'\nCliente: '+client:'')+'\nFecha de emisión: '+today;
- var txt=header+'\n\n'+intro+scope+'\n\nCÓMO SE ENTREGARÁ EL TRABAJO\n'
-  +phases.map(function(p,i){return(i+1)+'. '+p.title+'\n'+p.bullets.map(function(x){return'   • '+x}).join('\n')}).join('\n\n')
+ var txt='PRESUPUESTO\n'+displayTitle+(client?'\nCliente: '+client:'')+'\nFecha: '+today+'\n\n'+intro
+  +'\n\nDE DÓNDE SALE EL PRECIO\n'+phases.map(function(p,i){return(i+1)+'. '+p.title+' — '+money(p.amount)+'\n   • '+p.bullets[0]}).join('\n')+'\nImportes de fase con IVA incluido; suman el total llave en mano.'
   +'\n\nQUÉ INCLUYE\n'+includes.map(function(x){return'✓ '+x}).join('\n')
   +'\n\nQUÉ NO INCLUYE\n'+excludes.map(function(x){return'✗ '+x}).join('\n')
-  +why+conditions
-  +'\n\nINVERSIÓN TOTAL\nTrabajo completo llave en mano, con precio cerrado para el alcance descrito en esta propuesta.\nBase imponible: '+money(t.base)+'\nIVA ('+t.ivaRate+' %): '+money(t.tax)+'\nTOTAL A PAGAR: '+money(t.total)
-  +(deposit>0?'\nSeñal al aceptar la propuesta: '+money(deposit)+'\nResto a la finalización, tras comprobar el trabajo: '+money(Math.max(0,t.total-deposit)):'\nPago: según la forma de pago indicada en las condiciones.')
-  +'\n\nSIGUIENTE PASO\n'+closing;
- (mem.style.avoidPhrases||[]).forEach(function(ph){if(!ph)return;var escPh=String(ph).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');txt=txt.replace(new RegExp(escPh,'gi'),/precio cerrado/i.test(ph)?'importe definido':'')});
- txt=txt.replace(/[ \t]{2,}/g,' ').replace(/\s+([.,;:])/g,'$1');
+  +'\n\nCONDICIONES\n• Plazo: '+deadline+'.\n• Garantía: '+warranty+'.\n• Pago: '+payTerms+'.'
+  +(val('validity')?'\n• Validez: '+val('validity')+' días.':'')
+  +'\n\nPRECIO LLAVE EN MANO\nBase imponible: '+money(t.base)+'\nIVA ('+t.ivaRate+' %): '+money(t.tax)+'\nTOTAL A PAGAR: '+money(t.total)
+  +(deposit>0&&deposit<t.total?'\nSeñal al aceptar: '+money(deposit)+' · Resto al terminar: '+money(t.total-deposit):'')
+  +'\n\nSi te encaja, confírmamelo por este mismo medio y coordinamos la fecha.';
  syncCommercialFields(intro,phases,includes,excludes);return txt;
 }
 function fsShowStatus(msg){var st=el('fsStatus');if(st){st.textContent=msg;st.className='show'}if(window.appNotify)appNotify(msg)}
 function fsMarkActive(){var btns=document.querySelectorAll('#fsRefine [data-fs]');for(var i=0;i<btns.length;i++){var a=btns[i].getAttribute('data-fs');var on=(a==='detail'&&detail===2)||(a==='short'&&detail===0)||(a==='pro'&&pro);btns[i].classList.toggle('fsActive',!!on);btns[i].setAttribute('aria-pressed',on?'true':'false')}}
 function render(msg){var r=el('fsResult');r.textContent=buildText();r.style.display='block';el('fsRefine').style.display='flex';var rh=el('fsRefineHelp');if(rh)rh.style.display='block';el('fsSend').style.display='grid';var ask=el('fsAsk');if(ask)ask.style.display='flex';renderMemory();fsMarkActive();if(msg){fsShowStatus(msg);r.classList.remove('fsFlash');void r.offsetWidth;r.classList.add('fsFlash');setTimeout(function(){r.classList.remove('fsFlash')},1600);var st=el('fsStatus');try{(st||r).scrollIntoView({behavior:'smooth',block:'start'})}catch(e){try{r.scrollIntoView()}catch(e2){}}}else{try{r.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}}
 function showHome(){if(window.showViewFallback){window.showViewFallback('home');return}document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-home');v.style.setProperty('display',v.id==='view-home'?'block':'none','important')});document.body.dataset.currentView='home'}
-function create(){var t=val('fsText');if(!t){el('fsText').focus();el('fsResult').style.display='block';el('fsResult').textContent='Cuéntame el trabajo en una frase y te devuelvo el presupuesto hecho.';return}
+function create(){window.__epAiPhases=null;var t=val('fsText');if(!t){el('fsText').focus();el('fsResult').style.display='block';el('fsResult').textContent='Cuéntame el trabajo en una frase y te devuelvo el presupuesto hecho.';return}
  sessionId='fs'+Date.now();sessionSent=false;sessionAccepted=false;sessionSource='local';applyMemoryBefore(t);set('v11Cmd',t);var b=el('v11Magic');if(b)b.click();showHome();applyMemoryAfter(t);learnSnapshot(true);render('✅ Presupuesto creado. Abajo puedes pedir cambios: más confianza, más corto o más profesional.')}
 el('fsCreate').onclick=create;
 /* fsVoice: control por voz completo al final del módulo */
